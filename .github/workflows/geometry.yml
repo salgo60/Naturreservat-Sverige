@@ -8,6 +8,7 @@ on:
       - '.github/workflows/geometry.yml'
       - 'geometry/audit.py'
       - 'geometry/publish.py'
+      - 'geometry/test_audit.py'
 permissions:
   contents: read
 concurrency:
@@ -27,6 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install shapely==2.1.2 pyproj==3.7.2 pyshp==2.3.1 requests==2.32.5
+      - run: python -m unittest discover -s geometry
       - name: Kontrollera Nalavibergs ekäng
         run: python geometry/audit.py Q30159579 > result.json
       - name: Validera pilot och spara tidigare resultat
