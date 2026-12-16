@@ -1,0 +1,33 @@
+name: Naturdata – Hökensås och jämförelseobjekt
+on:
+  schedule:
+    - cron: '17 4 * * 4'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'audit/**'
+      - '.github/workflows/naturdata.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node audit/test.cjs
+      - run: node audit/run.cjs relation/8525144 relation/1460270 relation/1460561 > naturdata.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: naturdata
+          path: naturdata.jsonl
+      - if: always()
+        run: |
+          echo '## Granskningspunkter per OSM-objekt' >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"* " + .path + " • " + (if .error or .incomplete then "Ofullständig kontroll" else ((.warnings | length | tostring) + " granskningspunkter") end)' naturdata.jsonl >> "$GITHUB_STEP_SUMMARY"
