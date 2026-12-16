@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redigera • Naturdata Sverige</title>
+<link rel="stylesheet" href="report.css">
+<body>
+<header><div class="wrap bar"><b>◎ &nbsp; Naturdata Sverige</b><nav><a id="wiki" href="./">Wikipedia</a><a id="osm" href="osm.html">OpenStreetMap</a></nav></div></header>
+<main class="wrap">
+<p class="over">NATURRESERVAT &amp; NATURVÅRDSOMRÅDEN</p>
+<h1 id="title">Granska naturdata</h1>
+<p id="intro"></p><p id="date" role="status">Hämtar rapporten …</p>
+<section id="app" hidden>
+<div id="stats"></div>
+<div class="filters">
+<label>Sök<input id="search" type="search" placeholder="Namn, NVRID, QID eller OSM-ID"></label>
+<label>Län<select id="county"></select></label>
+<label>Kommun<select id="town"></select></label>
+<label>Skyddsform<select id="type"><option value="">Båda</option><option value="NR">Naturreservat</option><option value="NVO">Naturvårdsområde</option></select></label>
+<label>Artikel på svenska<select id="article"><option value="">Alla</option><option value="yes">Med artikel</option><option value="no">Utan hittad artikel</option><option value="unknown">Okänd koppling</option></select></label>
+</div>
+<details id="panel" open><summary>Granskningspunkter <span id="selected"></span></summary>
+<div class="bar"><label>Visa <select id="mode"><option value="issues">Minst en anmärkning</option><option value="all">Alla områden</option><option value="clean">Utan anmärkning</option></select></label>
+<label><input type="checkbox" id="every"> Kräv alla valda fel</label><button id="clear">Avmarkera fel</button></div>
+<div id="flags"></div></details>
+<div class="bar tools"><strong id="count" aria-live="polite"></strong><button id="reset">Återställ</button><button id="copy">Kopiera filterlänk</button><button id="csv">Hämta CSV</button></div>
+<section id="geo" hidden><div id="map"></div><p id="mapnote"></p></section>
+<div class="bar"><label>Sortera <select id="sort"><option value="issues">Flest anmärkningar</option><option value="name">Namn A–Ö</option><option value="id">NVRID</option></select></label><div id="pager"></div></div>
+<div id="list"></div>
+</section>
+<footer>Granskningspunkter kan överlappa. Kontrollera källorna före redigering. En utebliven träff kan bero på urvalet. <a href="https://github.com/salgo60/Naturreservat-Sverige/blob/main/NATIONELL.md">Metod</a> · <a href="latest.json">JSON</a> · <a href="changes.json">Ändringar</a><br>
+Naturvårdsverket · Wikidata (CC0) · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a></footer>
+</main><script src="report.js"></script></body></html>
