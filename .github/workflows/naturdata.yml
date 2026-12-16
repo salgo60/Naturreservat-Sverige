@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'audit/**'
+      - 'tests/naturdata_ui.py'
       - '.github/workflows/naturdata.yml'
 permissions:
   contents: read
@@ -21,12 +22,18 @@ jobs:
         with:
           node-version: 22
       - run: node audit/test.cjs
-      - run: node audit/run.cjs relation/8525144 relation/1460270 relation/1460561 > naturdata.jsonl
+      - run: python tests/naturdata_ui.py
+      - name: Koppla befintlig geometrikontroll till Nalavibergs ekäng
+        run: |
+          jq -e 'select(.nvrid=="2000270" and .wikidata=="Q30159579" and .osm_id=="305332") | {observed_utc,nvrid,wikidata,osm,commons,nv_file,geometry,nv_snapshot_vs_osm,nv_snapshot_vs_commons,osm_vs_commons}' data/geometry/reserves/2000270.json > geometry.json
+      - run: node audit/run.cjs relation/8525144 relation/1460270 relation/1460561 relation/305332 > naturdata.jsonl
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: naturdata
-          path: naturdata.jsonl
+          path: |
+            naturdata.jsonl
+            geometry.json
       - if: always()
         run: |
           echo '## Granskningspunkter per OSM-objekt' >> "$GITHUB_STEP_SUMMARY"
