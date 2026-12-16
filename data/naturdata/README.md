@@ -1,19 +1,19 @@
 # Nationell kontroll av NR och NVO
 
-2026-12-16T20:08:43.096909+00:00
+2026-12-16T22:40:10.724480+00:00
 
-Av 6124 NVRID har 6116 P3613 och 4361 en ref:NVRID-träff i OSM.
+Av 6124 NVRID har 6116 P3613 och 4364 en ref:NVRID-träff i OSM.
 
-Första jämförelseunderlaget.
+5 ändrade poster sedan förra lyckade körningen.
 
 | Granskningspunkt | Antal NVRID |
 |---|---:|
-| saknar_ref_NVRID | 1763 |
-| bakåtlänk_utanför_urval | 316 |
+| saknar_ref_NVRID | 1760 |
+| bakåtlänk_utanför_urval | 315 |
 | saknar_OSM_wikidata | 136 |
 | äldre_lst_revision | 111 |
-| granska_bakåtlänk | 102 |
-| flera_OSM | 58 |
+| granska_bakåtlänk | 101 |
+| flera_OSM | 57 |
 | saknar_P402_P10689 | 45 |
 | granska_skyddstyp | 43 |
 | granska_QID | 19 |

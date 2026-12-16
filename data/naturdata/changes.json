@@ -1,6 +1,182 @@
 {
- "changes": {},
+ "changes": {
+  "2000391": {
+   "osm": [
+    {
+     "way/66105742": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "97.26",
+      "lst:ref": "2000391",
+      "lst:tillkomst": "2001-01-05",
+      "name": "Valdalsbergens naturreservat",
+      "ref:NVRID": "2000391",
+      "wikidata": "Q18589769"
+     }
+    },
+    {
+     "way/66105742": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "97.26",
+      "lst:ref": "2000391",
+      "lst:tillkomst": "2001-01-05",
+      "name": "Valdalsbergens naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2000391",
+      "wikidata": "Q18589769"
+     }
+    }
+   ]
+  },
+  "2000759": {
+   "flags": [
+    [
+     "flera_OSM",
+     "granska_bakåtlänk"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/1026582": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "2728.85",
+      "lst:ref": "2001074",
+      "lst:tillkomst": "1999-01-29",
+      "name": "Svartedalens naturreservat",
+      "ref:NVRID": "2000759",
+      "wikidata": "Q18333149"
+     },
+     "relation/11031357": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "15.1",
+      "lst:ref": "2000759",
+      "lst:tillkomst": "1969-10-10",
+      "name": "Svartedalens naturreservat",
+      "ref:NVRID": "2000759",
+      "wikidata": "Q18333149"
+     }
+    },
+    {
+     "relation/11031357": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "15.1",
+      "lst:ref": "2000759",
+      "lst:tillkomst": "1969-10-10",
+      "name": "Svartedalens naturreservat",
+      "ref:NVRID": "2000759",
+      "wikidata": "Q18333149"
+     }
+    }
+   ]
+  },
+  "2000785": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/10603395": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "147.41",
+      "lst:ref": "2000785",
+      "lst:tillkomst": "1973-02-26",
+      "name": "Brattöns naturreservat",
+      "wikidata": "Q10434907"
+     }
+    },
+    {
+     "relation/10603395": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "147.41",
+      "lst:ref": "2000785",
+      "lst:tillkomst": "1973-02-26",
+      "name": "Brattöns naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2000785",
+      "wikidata": "Q10434907"
+     }
+    }
+   ]
+  },
+  "2001074": {
+   "flags": [
+    [
+     "bakåtlänk_utanför_urval",
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {},
+    {
+     "relation/1026582": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "2728.85",
+      "lst:tillkomst": "1999-01-29",
+      "name": "Svartedalens naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001074",
+      "wikidata": "Q30185607"
+     }
+    }
+   ]
+  },
+  "2014205": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/3418956": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "186.94",
+      "lst:ref": "2014205",
+      "lst:tillkomst": "2011-02-10",
+      "name": "Långemossens naturreservat",
+      "wikidata": "Q18292080"
+     }
+    },
+    {
+     "relation/3418956": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "186.94",
+      "lst:ref": "2014205",
+      "lst:tillkomst": "2011-02-10",
+      "name": "Långemossens naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2014205",
+      "wikidata": "Q18292080"
+     }
+    }
+   ]
+  }
+ },
  "current": {
+  "NR": [
+   "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NR.zip",
+   "6eb90729a64d2185b25d4a1602cfffaf46c0a7c294f1e9efbcf13433db3071d1"
+  ],
+  "NVO": [
+   "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NVO.zip",
+   "bc70986e9926361fd0eca0c7be7707d73e203bda45569fe5a376a6726f8a8326"
+  ],
+  "osm": "https://overpass-api.de/api/interpreter",
+  "osm_time": "2026-12-16T22:40:25Z",
+  "run": "49923117866",
+  "utc": "2026-12-16T22:40:10.724480+00:00",
+  "wd": "https://query.wikidata.org/sparql"
+ },
+ "previous": {
   "NR": [
    "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NR.zip",
    "6eb90729a64d2185b25d4a1602cfffaf46c0a7c294f1e9efbcf13433db3071d1"
@@ -14,6 +190,5 @@
   "run": "49893048419",
   "utc": "2026-12-16T20:08:43.096909+00:00",
   "wd": "https://query.wikidata.org/sparql"
- },
- "previous": null
+ }
 }
