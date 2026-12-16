@@ -1,0 +1,37 @@
+name: Kartunderlag och Wikipedia
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12 6 * * 4'
+  push:
+    branches: [main]
+    paths: ['reports/build.py', '.github/workflows/reports.yml']
+permissions:
+  contents: write
+concurrency: report-geography
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            reports
+            data/naturdata
+            national
+      - run: pip install pyshp==2.3.1 requests==2.32.5 pyproj==3.7.2 shapely==2.1.2
+      - run: PYTHONPATH=. python -u reports/build.py
+      - if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/naturdata/places.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Uppdatera kartpunkter, kommuner och Wikipedia"
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:main
