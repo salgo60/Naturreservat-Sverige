@@ -1,0 +1,49 @@
+{
+  "observed_utc": "2026-12-15T23:24:09.646658+00:00",
+  "nvrid": "2000270",
+  "name": "Nalavibergs ekäng",
+  "nv_api": "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/omrade?id=2000270",
+  "nv_area_ha": 12.99,
+  "nv_file": "Notebook/nv_data/NR/NR_polygon.shp",
+  "wikidata": "Q30159579",
+  "revision": 2568559038,
+  "unqualified_P2046": [
+    {
+      "amount": "+13.03",
+      "unit": "http://www.wikidata.org/entity/Q35852"
+    }
+  ],
+  "commons": "https://commons.wikimedia.org/wiki/Data:/Sweden/Nature_reserves/2020/Nalavibergs_ek%C3%A4ng/2000270.map",
+  "osm": "https://api.openstreetmap.org/api/0.6/relation/305332/full.json",
+  "relation_version": 8,
+  "crs": "EPSG:3006",
+  "geometry": {
+    "nv_snapshot": {
+      "ha": 13.03579,
+      "sha256": "d640def82c0e7ce73bafb5fbd561ebbf6c308e618d85a9e8cfecda932833fa46"
+    },
+    "osm": {
+      "ha": 13.03322,
+      "sha256": "d1faed371dc10391a999b0267226d8c001516267855761e8ec7aaaf4519dd194"
+    },
+    "commons": {
+      "ha": 13.03397,
+      "sha256": "97bde4b43244b49ee42444fe75d6733a8986be814031ec58f3cbd9d95d2289e1"
+    }
+  },
+  "nv_snapshot_vs_osm": {
+    "iou_pct": 99.6035,
+    "only_first_m2": 271.8,
+    "only_second_m2": 246.1
+  },
+  "nv_snapshot_vs_commons": {
+    "iou_pct": 99.9861,
+    "only_first_m2": 18.2,
+    "only_second_m2": 0.0
+  },
+  "osm_vs_commons": {
+    "iou_pct": 99.6058,
+    "only_first_m2": 253.6,
+    "only_second_m2": 261.2
+  }
+}
