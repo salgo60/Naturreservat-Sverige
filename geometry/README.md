@@ -9,7 +9,11 @@ python -m pip install 'shapely>=2.1,<3' pyproj pyshp requests
 python geometry/audit.py Q30159579 > ny-kontroll.json
 ```
 
-Skriptet läser P3613, P402 och P3896 från Wikidata. Det kräver en entydig OSM-relation och en Commons-karta. Det hämtar sparade OSM-medlemmar inklusive noder och bygger ytterringar och hål. Lokala ändringar i iD ingår inte. Ofullständiga ringar, nästlade ringar med samma roll och underrelationer kräver manuell granskning.
+Skriptet läser P3613, P402 eller P10689 samt P3896 från Wikidata. Det kräver en entydig OSM-koppling (relation eller sluten väg) och en Commons-karta. Det hämtar sparade OSM-medlemmar inklusive noder och bygger ytterringar och hål. Lokala ändringar i iD ingår inte. Ofullständiga ringar, nästlade ringar med samma roll och underrelationer kräver manuell granskning.
+
+Om båda OSM-egenskaperna har aktiva värden stoppas kontrollen för manuell granskning. För vägar är relation_version null. Använd osm_type, osm_id, osm_property och osm_version för båda typerna.
+
+Kör tester med `python -m unittest discover -s geometry`. Den dagliga piloten gäller fortfarande enbart 2000270.
 
 ## Så läser du resultatet
 
