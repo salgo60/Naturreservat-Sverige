@@ -66,7 +66,7 @@ function osmLinks(path){
 }
 function card(r){
  const locationText=[r.pos[3],r.pos[2]].filter(Boolean).join(' · ');
- const identity='<div><h2>'+esc(r.name)+'</h2>'+esc(locationText)+'<br>'+a(nvr(r.id),'NVRID '+r.id)+
+ const identity='<div><h2>'+esc(r.name)+'</h2>'+esc(locationText)+'<br>'+a(nvr(r.id),'NVRID '+r.id)+(['2002586','2001952'].includes(r.id)?a('hokensas/','Beslut och proveniens'):'')+
  '<div class="small">'+(r.nv[0]==='NR'?'Naturreservat':'Naturvårdsområde')+' · '+(r.nv[2]>0?num(r.nv[2])+' ha':'Areal okänd')+'</div></div>';
  const wiki=r.qs.map(q=>a(wd+q+'?uselang=sv',q)+a(wd+q+'#P3613','P3613')).join(' ');
  const articles=r.titles.map(t=>a(wikiUrl(t),t)).join(' ')||a(wp+'w/index.php?search='+encodeURIComponent(r.name),'Sök på Wikipedia');
