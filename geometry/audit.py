@@ -10,7 +10,7 @@ import requests
 import shapefile
 from pyproj import CRS, Transformer
 from shapely import normalize, transform
-from shapely.geometry import LineString, shape
+from shapely.geometry import LineString, Polygon, shape
 from shapely.ops import polygonize_full, unary_union
 
 BASE = Path("Notebook/nv_data/NR/NR_polygon")
@@ -30,8 +30,24 @@ def check(g):
     return g
 
 
-def osm_geometry(elements, rid):
+def osm_property(claims):
+    active = [p for p in ("P402", "P10689")
+              if any(c["rank"] != "deprecated" for c in claims.get(p, []))]
+    if len(active) != 1:
+        raise ValueError("Ingen entydig OSM-koppling via P402 eller P10689")
+    return active[0]
+
+
+def osm_geometry(elements, rid, kind="relation"):
     items = {(x["type"], x["id"]): x for x in elements}
+    if kind == "way":
+        way = items["way", int(rid)]
+        ids = way["nodes"]
+        if len(ids) < 4 or ids[0] != ids[-1] or way.get("tags", {}).get("area") == "no":
+            raise ValueError("P10689 måste ange en sluten OSM-yta")
+        nodes = [items["node", i] for i in ids]
+        ring = check(Polygon([(n["lon"], n["lat"]) for n in nodes]))
+        return way, check(transform(ring, PROJECT, interleaved=False))
     rel = items["relation", int(rid)]
     lines = {"outer": [], "inner": []}
     for m in rel["members"]:
@@ -76,7 +92,9 @@ def audit(qid):
             raise ValueError("Inte entydig: " + prop)
         return values[0]
 
-    nvr, rid, title = map(unique, ("P3613", "P402", "P3896"))
+    prop = osm_property(wd["claims"])
+    kind = "way" if prop == "P10689" else "relation"
+    nvr, rid, title = map(unique, ("P3613", prop, "P3896"))
     if not (nvr.isdigit() and rid.isdigit() and title.startswith("Data:") and title.endswith(".map")):
         raise ValueError("Kontrollera identifierarna")
     nv_url = "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/omrade?id=" + nvr
@@ -92,8 +110,8 @@ def audit(qid):
     data = read(url + "?action=raw")["data"]
     features = data["features"] if data["type"] == "FeatureCollection" else [data]
     commons = check(unary_union([check(transform(shape(f.get("geometry", f)), PROJECT, interleaved=False)) for f in features]))
-    osm_url = f"https://api.openstreetmap.org/api/0.6/relation/{rid}/full.json"
-    rel, osm = osm_geometry(read(osm_url)["elements"], rid)
+    osm_url = f"https://api.openstreetmap.org/api/0.6/{kind}/{rid}/full.json"
+    rel, osm = osm_geometry(read(osm_url)["elements"], rid, kind)
     if rel["tags"].get("wikidata", qid) != qid or rel["tags"].get("ref:NVRID", nvr) != nvr:
         raise ValueError("OSM och Wikidata har olika identifierare")
     geometries = {"nv_snapshot": local, "osm": osm, "commons": commons}
@@ -101,7 +119,9 @@ def audit(qid):
              if c["rank"] != "deprecated" and not c.get("qualifiers") and "datavalue" in c["mainsnak"]]
     return dict(observed_utc=datetime.now(timezone.utc).isoformat(), nvrid=nvr, name=nv["namn"], nv_api=nv_url, nv_area_ha=nv.get("areaHa"),
                 nv_file=str(BASE.with_suffix(".shp")), wikidata=qid, revision=wd["lastrevid"],
-                unqualified_P2046=areas, commons=url, osm=osm_url, relation_version=rel["version"],
+                unqualified_P2046=areas, commons=url, osm=osm_url,
+                osm_type=kind, osm_id=rid, osm_version=rel["version"], osm_property=prop,
+                relation_version=rel["version"] if kind == "relation" else None,
                 crs="EPSG:3006", geometry={k:dict(ha=round(g.area/10000, 5),
                 sha256=hashlib.sha256(normalize(g).wkb).hexdigest()) for k,g in geometries.items()},
                 nv_snapshot_vs_osm=compare(local, osm), nv_snapshot_vs_commons=compare(local, commons),
