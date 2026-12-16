@@ -1,0 +1,19 @@
+{
+ "changes": {},
+ "current": {
+  "NR": [
+   "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NR.zip",
+   "6eb90729a64d2185b25d4a1602cfffaf46c0a7c294f1e9efbcf13433db3071d1"
+  ],
+  "NVO": [
+   "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NVO.zip",
+   "bc70986e9926361fd0eca0c7be7707d73e203bda45569fe5a376a6726f8a8326"
+  ],
+  "osm": "https://overpass-api.de/api/interpreter",
+  "osm_time": "2026-12-16T20:08:23Z",
+  "run": "49893048419",
+  "utc": "2026-12-16T20:08:43.096909+00:00",
+  "wd": "https://query.wikidata.org/sparql"
+ },
+ "previous": null
+}
