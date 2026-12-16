@@ -1,0 +1,22 @@
+name: Testa redigerarrapporter
+on:
+  workflow_dispatch:
+  push:
+    paths: ['data/naturdata/*.html', 'data/naturdata/report.*', 'reports/test_pages.py', '.github/workflows/test-pages.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            reports
+            data/naturdata
+          persist-credentials: false
+      - run: pip install playwright
+      - run: |
+          python -m http.server 8000 --bind 127.0.0.1 &
+          python -u reports/test_pages.py
