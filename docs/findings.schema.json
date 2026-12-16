@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Naturreservat Sync national findings snapshot v1",
+  "type": "object",
+  "required": ["schema_version", "scope", "source_snapshot", "coverage", "not_checked", "findings", "attribution"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "scope": {"const": "national_NR_NVO_gallande_polygon"},
+    "source_snapshot": {
+      "type": "object",
+      "required": ["path", "sha256", "observed_utc", "run_url", "source_meta"],
+      "properties": {
+        "path": {"const": "data/naturdata/latest.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "observed_utc": {"type": "string", "format": "date-time"},
+        "run_url": {"type": "string", "format": "uri"},
+        "source_meta": {"type": "object"}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["nvrid", "nvrid_with_findings", "findings", "by_rule"],
+      "properties": {
+        "nvrid": {"type": "integer", "minimum": 1},
+        "nvrid_with_findings": {"type": "integer", "minimum": 0},
+        "findings": {"type": "integer", "minimum": 0},
+        "by_rule": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}}
+      }
+    },
+    "not_checked": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "attribution": {"type": "string"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nvrid", "name", "protection_type", "rule_id", "category", "description_sv", "status", "observed_utc", "evidence_pointer", "source_links"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^NVRID:[0-9]{7}:.+$"},
+          "nvrid": {"type": "string", "pattern": "^[0-9]{7}$"},
+          "name": {"type": ["string", "null"]},
+          "protection_type": {"enum": ["NR", "NVO"]},
+          "rule_id": {"type": "string"},
+          "category": {"enum": ["identity", "links", "classification", "freshness"]},
+          "description_sv": {"type": "string"},
+          "status": {"const": "observed"},
+          "observed_utc": {"type": "string", "format": "date-time"},
+          "evidence_pointer": {"type": "string", "pattern": "^/rows/[0-9]{7}$"},
+          "source_links": {
+            "type": "object",
+            "required": ["naturvardsverket", "wikidata", "osm"],
+            "properties": {
+              "naturvardsverket": {"type": "string", "format": "uri"},
+              "wikidata": {"type": "array", "items": {"type": "string", "format": "uri"}, "uniqueItems": true},
+              "osm": {"type": "array", "items": {"type": "string", "format": "uri"}, "uniqueItems": true}
+            }
+          }
+        }
+      }
+    }
+  }
+}
