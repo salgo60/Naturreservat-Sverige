@@ -17,4 +17,9 @@ jobs:
             decisions
             data/naturdata
           persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-swe
       - run: python -u decisions/extract.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beslut
+          path: evidence.json
