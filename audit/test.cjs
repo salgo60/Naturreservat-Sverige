@@ -1,0 +1,21 @@
+const audit=require('./naturdata.user.js');
+const assert=require('node:assert/strict');
+const claim=(value,qualifiers)=>({mainsnak:{datavalue:{value}},qualifiers});
+const tags={wikidata:'Q55408608','lst:area_ha':'2214.185','lst:reviderad':'20061221','lst:tillkomst':'19960216'};
+const obj={type:'relation',id:8525144,version:1,timestamp:'2018-01-01',tags};
+const area=amount=>({amount,unit:'http://www.wikidata.org/entity/Q35852'});
+const claims={P3613:[claim('2002586')],P402:[claim('8525144')],P31:[claim({id:'Q10595016'})],P2046:[claim(area(2211.9)),claim(area(54.9),{P518:[{}]})]};
+const get=async url=>url.includes('wikidata')?{entities:{Q55408608:{claims}}}:url.includes('openstreetmap')?{elements:[obj]}:[{id:'2002586',areaHa:0,beslutsstatus:'Gällande',skyddstyp:'Naturvårdsområde',beslutsdatum:823561200000}];
+(async()=>{
+ const run=()=>audit('relation/8525144',get);
+ let r=await run();
+ const msg=r.warnings.join(' ');
+ for(const s of ['2.285 ha','1996-02-06','areaHa 0','saknar ref:NVRID','Äldre källrevision'])assert(msg.includes(s),msg);
+ assert.equal(r.warnings.length,5,msg);
+ tags['ref:NVRID']='2001952';
+ assert(!(await run()).sources.NV);
+ tags['ref:NVRID']='2002586';
+ claims.P402=[claim('123')];
+ assert((await run()).warnings.some(w=>w.includes('P402')));
+ assert((await audit('relation/8525144',url=>url.includes('wikidata')?Promise.reject(Error('429')):get(url))).incomplete);
+})();
