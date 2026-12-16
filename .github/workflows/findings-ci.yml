@@ -1,0 +1,33 @@
+name: Findings contract
+on:
+  pull_request:
+    paths:
+      - national/**
+      - tests/test_findings.py
+      - docs/FINDINGS.md
+      - docs/findings.schema.json
+      - .github/workflows/findings-ci.yml
+      - .github/workflows/national.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_findings.py
+      - name: Verify deterministic export against the checked-in national data
+        run: |
+          python national/findings.py --output "$RUNNER_TEMP/findings-a.json"
+          python national/findings.py --output "$RUNNER_TEMP/findings-b.json"
+          cmp "$RUNNER_TEMP/findings-a.json" "$RUNNER_TEMP/findings-b.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: findings-preview
+          path: ${{ runner.temp }}/findings-a.json
