@@ -1,0 +1,511 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "dct": "http://purl.org/dc/terms/",
+    "ex": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/terms#"
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/49907103990",
+      "@type": "prov:Activity",
+      "prov:used": [
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443"
+        },
+        {
+          "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+        }
+      ],
+      "dct:source": {
+        "@id": "https://github.com/salgo60/Naturreservat-Sverige/blob/3fda942e242608757a59328a27e4eabd6b8085a1/decisions/extract.py"
+      }
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review",
+      "@type": "prov:Activity",
+      "prov:wasInformedBy": {
+        "@id": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/49907103990"
+      },
+      "dct:description": "AI-stödd källjämförelse. Ingen ändring i registret."
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958",
+      "@type": "prov:Entity",
+      "ex:sha256": "0ad72e7f9d8ae2d168ed3ab990e34b3959543ed0aeeee718ce8d04320c5e550b",
+      "ex:pages": 4
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958#page=1",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958"
+      },
+      "ex:page": 1
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958#page=2",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958"
+      },
+      "ex:page": 2
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958#page=3",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958"
+      },
+      "ex:page": 3
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958#page=4",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958"
+      },
+      "ex:page": 4
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957",
+      "@type": "prov:Entity",
+      "ex:sha256": "06a1bf273049a3e23a1f1afdedf8f84fe189f912525f9b5a8152d52778c34652",
+      "ex:pages": 7
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=1",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+      },
+      "ex:page": 1
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=2",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+      },
+      "ex:page": 2
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=3",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+      },
+      "ex:page": 3
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=4",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+      },
+      "ex:page": 4
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=5",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+      },
+      "ex:page": 5
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=6",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+      },
+      "ex:page": 6
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=7",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+      },
+      "ex:page": 7
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956",
+      "@type": "prov:Entity",
+      "ex:sha256": "9944ea3ef411eaa62303dc42a713505f36796f6d42101963bbe9108125f6b874",
+      "ex:pages": 6
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956#page=1",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+      },
+      "ex:page": 1
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956#page=2",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+      },
+      "ex:page": 2
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956#page=3",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+      },
+      "ex:page": 3
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956#page=4",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+      },
+      "ex:page": 4
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956#page=5",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+      },
+      "ex:page": 5
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956#page=6",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+      },
+      "ex:page": 6
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443",
+      "@type": "prov:Entity",
+      "ex:sha256": "73525d918ae081fffecd3faa5810bd05fde4a6e93ef681efb98377a07d98ed35",
+      "ex:pages": 3
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443#page=1",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443"
+      },
+      "ex:page": 1
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443#page=2",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443"
+      },
+      "ex:page": 2
+    },
+    {
+      "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443#page=3",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443"
+      },
+      "ex:page": 3
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf",
+      "@type": "prov:Entity",
+      "ex:sha256": "e57442cc9e89df7f2bdd9ac43e8cc3536e02a62e428fcbc9a1e3b38211a0558c",
+      "ex:pages": 8
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=1",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 1
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=2",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 2
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=3",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 3
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=4",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 4
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=5",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 5
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=6",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 6
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=7",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 7
+    },
+    {
+      "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=8",
+      "@type": "prov:Entity",
+      "dct:isPartOf": {
+        "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf"
+      },
+      "ex:page": 8
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#metadata-2002586",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/omrade/2002586/G%C3%A4llande/beslutsdokument"
+        }
+      ],
+      "ex:nvrid": "2002586",
+      "ex:decisionId": "1101879",
+      "ex:dnr": "231-11949-94",
+      "ex:date": "1996-02-06",
+      "ex:attachments": [
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040958"
+        }
+      ]
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#area-2002586",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/omrade?id=2002586"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NVO.zip"
+        },
+        {
+          "@id": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/49893048419"
+        }
+      ],
+      "ex:nvrid": "2002586",
+      "ex:municipality": "Habo",
+      "ex:apiHa": 0,
+      "ex:polygonAttributeHa": 2211.962,
+      "ex:status": "conflict"
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#metadata-2001952",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/omrade/2001952/G%C3%A4llande/beslutsdokument"
+        }
+      ],
+      "ex:nvrid": "2001952",
+      "ex:decisionId": "1101790",
+      "ex:dnr": "231-11949-94",
+      "ex:date": "1996-02-16",
+      "ex:attachments": [
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1035443"
+        }
+      ]
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#area-2001952",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/omrade?id=2001952"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NVO.zip"
+        },
+        {
+          "@id": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/49893048419"
+        }
+      ],
+      "ex:nvrid": "2001952",
+      "ex:municipality": "Tidaholm",
+      "ex:apiHa": 19577.11,
+      "ex:polygonAttributeHa": 2869.002,
+      "ex:status": "conflict"
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#date-review",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#metadata-2002586"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=1"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040956#page=1"
+        },
+        {
+          "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=1"
+        }
+      ],
+      "ex:nvrid": "2002586",
+      "ex:field": "beslutsdatum",
+      "ex:reported": "1996-02-06",
+      "ex:proposed": "1996-02-16",
+      "ex:status": "manual-review"
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#decision",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=1"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=1"
+        }
+      ],
+      "ex:dnr": "231-11949-94",
+      "ex:issuer": "Länsstyrelsen i Skaraborgs län",
+      "ex:date": "1996-02-16",
+      "ex:scope": [
+        "Habo",
+        "Tidaholm"
+      ],
+      "ex:approxHa": 5500,
+      "ex:landHa": 5240,
+      "ex:boundaryAttachment": 1
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#ref-1969-04-24",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=5"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=6"
+        }
+      ],
+      "ex:referencingDecision": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#decision"
+      },
+      "ex:targetDate": "1969-04-24",
+      "ex:relation": "conditional-repeal",
+      "ex:targetDnr": "IIIR 16 62",
+      "ex:condition": "1996 års beslut vinner laga kraft",
+      "ex:status": "referenced-only"
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#ref-1972-12-18",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=5"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=6"
+        }
+      ],
+      "ex:referencingDecision": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#decision"
+      },
+      "ex:targetDate": "1972-12-18",
+      "ex:relation": "conditional-repeal",
+      "ex:targetDnr": "11.121-2569-72",
+      "ex:condition": "1996 års beslut vinner laga kraft",
+      "ex:status": "referenced-only"
+    },
+    {
+      "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#ref-1992-03-31",
+      "@type": "prov:Entity",
+      "prov:wasGeneratedBy": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#review"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://ext-dokument.lansstyrelsen.se/VastraGotaland/Naturvard/Skyddade_omr/regdos2001952.pdf#page=5"
+        },
+        {
+          "@id": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1040957#page=6"
+        }
+      ],
+      "ex:referencingDecision": {
+        "@id": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/hokensas/#decision"
+      },
+      "ex:targetDate": "1992-03-31",
+      "ex:relation": "bird-protection-reference",
+      "ex:scope": [
+        "Nordvattnet",
+        "Stora Öjasjön"
+      ],
+      "ex:status": "referenced-only"
+    }
+  ]
+}
