@@ -102,15 +102,6 @@
       "versionSection": "sparreholms-ekhagar",
       "review": "Följ tre ID genom beslut och upphävanden.",
       "baseline": {
-        "2201798": [
-          "Sparreholms ekhagar",
-          [
-            "Q110412922"
-          ],
-          [
-            "relation/9764410"
-          ]
-        ],
         "2002407": [
           null,
           [],
@@ -120,6 +111,15 @@
           null,
           [],
           []
+        ],
+        "2201798": [
+          "Sparreholms ekhagar",
+          [
+            "Q110412922"
+          ],
+          [
+            "relation/9764410"
+          ]
         ]
       }
     },
@@ -139,6 +139,13 @@
       "versionSection": "vivattnet",
       "review": "Jämför de två avgränsningarna med Commons och beslutsbilagorna.",
       "baseline": {
+        "2046454": [
+          "Vivattnet",
+          [
+            "Q55693617"
+          ],
+          []
+        ],
         "2201171": [
           "Vivattnet",
           [
@@ -147,13 +154,6 @@
           [
             "way/743718013"
           ]
-        ],
-        "2046454": [
-          "Vivattnet",
-          [
-            "Q55693617"
-          ],
-          []
         ]
       }
     },
@@ -176,6 +176,13 @@
       "versionSection": "hastholmarna",
       "review": "Skilj öarna från reservaten och Natura 2000-området SE0250010. Överlapp kan vara korrekt.",
       "baseline": {
+        "2001893": [
+          "Kattskär",
+          [
+            "Q30160915"
+          ],
+          []
+        ],
         "2001896": [
           "Hästholmarna",
           [
@@ -187,13 +194,6 @@
           "Amundsgrund",
           [
             "Q30164358"
-          ],
-          []
-        ],
-        "2001893": [
-          "Kattskär",
-          [
-            "Q30160915"
           ],
           []
         ]
@@ -217,6 +217,13 @@
       "versionSection": "billingemolla",
       "review": "Utred vilket beslut varje ID avser och särskilj Natura 2000 från reservatet.",
       "baseline": {
+        "2001491": [
+          "Billingemölla",
+          [
+            "Q141991270"
+          ],
+          []
+        ],
         "2065843": [
           "Billingemölla",
           [
@@ -225,13 +232,6 @@
           [
             "way/102924489"
           ]
-        ],
-        "2001491": [
-          "Billingemölla",
-          [
-            "Q141991270"
-          ],
-          []
         ]
       }
     },
@@ -277,6 +277,13 @@
       "versionSection": "kalvtjarnarna",
       "review": "Två gällande poster med samma namn. Kontrollera beslutens geografiska omfattning.",
       "baseline": {
+        "2001856": [
+          "Kalvtjärnarna",
+          [
+            "Q30157867"
+          ],
+          []
+        ],
         "2201200": [
           "Kalvtjärnarna",
           [
@@ -285,13 +292,6 @@
           [
             "way/42992201"
           ]
-        ],
-        "2001856": [
-          "Kalvtjärnarna",
-          [
-            "Q30157867"
-          ],
-          []
         ]
       }
     },
@@ -442,17 +442,17 @@
       "versionSection": "",
       "review": "Jämför lst:ref på OSM-relationerna 10603391 och 10603392 med respektive reservatsgräns.",
       "baseline": {
-        "2001074": [
-          "Svartedalens natur- och friluftsområde",
-          [
-            "Q30185607"
-          ],
-          []
-        ],
         "2000344": [
           "Svartedalens vildmarksområde",
           [
             "Q18333147"
+          ],
+          []
+        ],
+        "2001074": [
+          "Svartedalens natur- och friluftsområde",
+          [
+            "Q30185607"
           ],
           []
         ]
@@ -659,6 +659,13 @@
       "versionSection": "",
       "review": "Kontrollera om ID avser skilda administrativa delar eller beslut innan posterna räknas ihop.",
       "baseline": {
+        "2000491": [
+          "Långvattnet",
+          [
+            "Q30186543"
+          ],
+          []
+        ],
         "2001208": [
           "Långvattnet",
           [
@@ -667,13 +674,6 @@
           [
             "relation/7625022"
           ]
-        ],
-        "2000491": [
-          "Långvattnet",
-          [
-            "Q30186543"
-          ],
-          []
         ]
       }
     },
@@ -1933,6 +1933,50 @@
           []
         ]
       }
+    },
+    {
+      "id": "gh-139",
+      "name": "Stensjöskogarna",
+      "category": "Wikidata",
+      "status": "accepted",
+      "nvrid": [
+        "2013523"
+      ],
+      "githubIssues": [
+        139
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Granskad dubblettkandidat: behåll separata Wikidataobjekt. Ny granskning vid ändrad Q-ID-uppsättning.",
+      "decision": "https://sv.wikipedia.org/wiki/Diskussion:Stensj%C3%B6skogarnas_naturreservat#F%C3%B6resl%C3%A5r_merge_av_Wikidata_objekt",
+      "wikidata": [
+        "Q10679279",
+        "Q124519391"
+      ],
+      "baseline": {
+        "2013523": [
+          "Stensjöskogarna",
+          [
+            "Q10679279",
+            "Q124519391"
+          ],
+          []
+        ]
+      },
+      "reviewDecision": {
+        "nvrid": "2013523",
+        "rule_id": "flera_QID",
+        "wikidataQids": [
+          "Q10679279",
+          "Q124519391"
+        ],
+        "status": "accepted",
+        "resolution": "KEEP_SEPARATE",
+        "githubIssue": 139,
+        "reviewedAt": "2026-12-17",
+        "source": "https://sv.wikipedia.org/wiki/Diskussion:Stensj%C3%B6skogarnas_naturreservat#F%C3%B6resl%C3%A5r_merge_av_Wikidata_objekt",
+        "name": "Stensjöskogarna"
+      }
     }
   ],
   "issues": [
@@ -2727,6 +2771,17 @@
       "title": "Skyddad Natur – identifierarbaserade direktlänkar till Natura 2000-områden (FAIR F1/A1)",
       "state": "open",
       "updated": "2026-12-17T09:12:57Z"
+    },
+    {
+      "number": 139,
+      "title": "Wikidata – modelleringsproblem: flera Q-ID för samma NVRID (Stensjöskogarna 2013523)",
+      "state": "open",
+      "updated": "2026-12-17T12:19:50Z"
     }
-  ]
+  ],
+  "reviewExport": {
+    "schemaVersion": 1,
+    "exportedAt": "2026-12-17T12:19:50Z",
+    "source": "https://github.com/salgo60/Naturreservat-Sverige/issues?q=label%3Aaccepted"
+  }
 }
