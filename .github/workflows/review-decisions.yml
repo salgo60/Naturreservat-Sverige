@@ -1,0 +1,35 @@
+name: Export accepted review decisions
+on:
+  issues:
+    types: [labeled, unlabeled, edited, closed, reopened]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: read
+concurrency:
+  group: review-decisions-export
+  cancel-in-progress: false
+jobs:
+  export:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.body, '<!-- review-decision:v1 -->') || github.event.label.name == 'accepted'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_review_decisions.py
+      - name: Fetch complete accepted issue inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --paginate --slurp "/repos/${GITHUB_REPOSITORY}/issues?state=all&labels=accepted&per_page=100" > "$RUNNER_TEMP/accepted.json"
+      - name: Export review decisions
+        run: python national/review_decisions.py --issues "$RUNNER_TEMP/accepted.json"
+      - name: Save updated consumer data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/known-issues.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update consumer review decisions"
+          git push
