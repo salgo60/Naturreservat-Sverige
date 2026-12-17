@@ -1,0 +1,2732 @@
+{
+  "asOf": "2026-12-17",
+  "repository": "salgo60/Naturreservat-Sverige",
+  "registryAt": "2026-12-16T10:01:35.994459+00:00",
+  "geometryAt": "2026-11-03T03:21:10Z",
+  "baselineFields": [
+    "registerName",
+    "wikidataQids",
+    "osmObjectIds"
+  ],
+  "cases": [
+    {
+      "id": "gh-31",
+      "name": "Jönsaskogen",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2005644",
+        "2200052"
+      ],
+      "githubIssues": [
+        31,
+        50
+      ],
+      "osmNotes": [
+        "5679630"
+      ],
+      "versionSection": "jonsaskogen",
+      "review": "Beslut 3211-2023 avser en utvidgning. Utred varför två poster är gällande och varför 2005644 finns på två Wikidataobjekt.",
+      "decision": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1030657",
+      "wikidata": [
+        "Q108165379",
+        "Q139379259"
+      ],
+      "baseline": {
+        "2005644": [
+          "Jönsaskogen",
+          [
+            "Q108165379",
+            "Q139379259"
+          ],
+          [
+            "way/659327612"
+          ]
+        ],
+        "2200052": [
+          "VA-Jönsaskogen utvidgning",
+          [
+            "Q139379259"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-9",
+      "name": "Dalbotorpsravinerna",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2005636",
+        "2200054"
+      ],
+      "githubIssues": [
+        9,
+        12
+      ],
+      "osmNotes": [],
+      "versionSection": "dalbotorpsravinerna-204",
+      "review": "En tidigare post gav HTTP 204. Efterfråga historik och hänvisning till kvarvarande post.",
+      "baseline": {
+        "2005636": [
+          "Dalbotorpsravinerna",
+          [
+            "Q30167174"
+          ],
+          [
+            "way/329358270"
+          ]
+        ],
+        "2200054": [
+          null,
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-21",
+      "name": "Sparreholms ekhagar",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2201798",
+        "2002407",
+        "2201331"
+      ],
+      "githubIssues": [
+        21
+      ],
+      "osmNotes": [],
+      "versionSection": "sparreholms-ekhagar",
+      "review": "Följ tre ID genom beslut och upphävanden.",
+      "baseline": {
+        "2201798": [
+          "Sparreholms ekhagar",
+          [
+            "Q110412922"
+          ],
+          [
+            "relation/9764410"
+          ]
+        ],
+        "2002407": [
+          null,
+          [],
+          []
+        ],
+        "2201331": [
+          null,
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-22",
+      "name": "Vivattnet",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2201171",
+        "2046454"
+      ],
+      "githubIssues": [
+        22
+      ],
+      "osmNotes": [],
+      "versionSection": "vivattnet",
+      "review": "Jämför de två avgränsningarna med Commons och beslutsbilagorna.",
+      "baseline": {
+        "2201171": [
+          "Vivattnet",
+          [
+            "Q55693617"
+          ],
+          [
+            "way/743718013"
+          ]
+        ],
+        "2046454": [
+          "Vivattnet",
+          [
+            "Q55693617"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-23",
+      "name": "Hästholmarna",
+      "category": "Identitet",
+      "status": "review",
+      "nvrid": [
+        "2001896",
+        "2001899",
+        "2001893"
+      ],
+      "githubIssues": [
+        23
+      ],
+      "osmNotes": [
+        "5165770"
+      ],
+      "versionSection": "hastholmarna",
+      "review": "Skilj öarna från reservaten och Natura 2000-området SE0250010. Överlapp kan vara korrekt.",
+      "baseline": {
+        "2001896": [
+          "Hästholmarna",
+          [
+            "Q19977881"
+          ],
+          []
+        ],
+        "2001899": [
+          "Amundsgrund",
+          [
+            "Q30164358"
+          ],
+          []
+        ],
+        "2001893": [
+          "Kattskär",
+          [
+            "Q30160915"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-24",
+      "name": "Billingemölla",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2065843",
+        "2001491"
+      ],
+      "githubIssues": [
+        24,
+        25,
+        39
+      ],
+      "osmNotes": [],
+      "versionSection": "billingemolla",
+      "review": "Utred vilket beslut varje ID avser och särskilj Natura 2000 från reservatet.",
+      "baseline": {
+        "2065843": [
+          "Billingemölla",
+          [
+            "Q10429644"
+          ],
+          [
+            "way/102924489"
+          ]
+        ],
+        "2001491": [
+          "Billingemölla",
+          [
+            "Q141991270"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-41",
+      "name": "Granlandet",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2001012"
+      ],
+      "githubIssues": [
+        41
+      ],
+      "osmNotes": [],
+      "versionSection": "granlandet",
+      "review": "Vilken gräns gällde före och efter utökningen?",
+      "baseline": {
+        "2001012": [
+          "Granlandet",
+          [
+            "Q30170929"
+          ],
+          [
+            "way/42896591"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-46",
+      "name": "Kalvtjärnarna",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2201200",
+        "2001856"
+      ],
+      "githubIssues": [
+        46
+      ],
+      "osmNotes": [],
+      "versionSection": "kalvtjarnarna",
+      "review": "Två gällande poster med samma namn. Kontrollera beslutens geografiska omfattning.",
+      "baseline": {
+        "2201200": [
+          "Kalvtjärnarna",
+          [
+            "Q30157867"
+          ],
+          [
+            "way/42992201"
+          ]
+        ],
+        "2001856": [
+          "Kalvtjärnarna",
+          [
+            "Q30157867"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-55",
+      "name": "Linderödsåsens nordsluttning",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2004585"
+      ],
+      "githubIssues": [
+        55,
+        56
+      ],
+      "osmNotes": [],
+      "versionSection": "linderodsasens-nordsluttning",
+      "review": "Följ namnbyte, utökning och föreskriftsytor under samma ID.",
+      "baseline": {
+        "2004585": [
+          "Linderödsåsens nordsluttning",
+          [
+            "Q30157787"
+          ],
+          [
+            "relation/12397324",
+            "way/913482664",
+            "way/913482665",
+            "way/913482666",
+            "way/913482667",
+            "way/913482670",
+            "way/913482674"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nv-2001411",
+      "name": "Råmebo",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2001411"
+      ],
+      "githubIssues": [],
+      "osmNotes": [],
+      "versionSection": "ramebo",
+      "review": "Knyt ombildning och utvidgning till rätt beslutsdatum och giltighetstid.",
+      "baseline": {
+        "2001411": [
+          "Råmebo",
+          [
+            "Q10658725"
+          ],
+          [
+            "relation/21951464"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-47",
+      "name": "Tunderåsen eller Vitörarna",
+      "category": "Ärendets ID",
+      "status": "review",
+      "nvrid": [
+        "2001164",
+        "2001167"
+      ],
+      "githubIssues": [
+        47
+      ],
+      "osmNotes": [
+        "5642553"
+      ],
+      "versionSection": "",
+      "review": "Rubriken anger Tunderåsen 2001164. Brödtexten länkar till 2001167 som registret kallar Vitörarna. Kontrollera OSM-objektet.",
+      "baseline": {
+        "2001164": [
+          "Tunderåsen",
+          [
+            "Q30172010"
+          ],
+          [
+            "way/43248108"
+          ]
+        ],
+        "2001167": [
+          "Vitörarna",
+          [
+            "Q30179818"
+          ],
+          [
+            "way/43248243"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-106",
+      "name": "Sjöbotten",
+      "category": "Ärendets ID",
+      "status": "review",
+      "nvrid": [
+        "2000563",
+        "2002981"
+      ],
+      "githubIssues": [
+        106
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Ärendet anger 2000563 som hör till Kroppefjäll. Namnet Sjöbotten ger kandidaten 2002981. Kontrollera dokumentet.",
+      "baseline": {
+        "2000563": [
+          "Kroppefjäll",
+          [
+            "Q2045017"
+          ],
+          [
+            "relation/10254621"
+          ]
+        ],
+        "2002981": [
+          "Sjöbotten",
+          [
+            "Q18332554"
+          ],
+          [
+            "relation/10254622"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-128",
+      "name": "Svartedalens vildmarksområde",
+      "category": "Identitet",
+      "status": "review",
+      "nvrid": [
+        "2001074",
+        "2000344"
+      ],
+      "githubIssues": [
+        128
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför lst:ref på OSM-relationerna 10603391 och 10603392 med respektive reservatsgräns.",
+      "baseline": {
+        "2001074": [
+          "Svartedalens natur- och friluftsområde",
+          [
+            "Q30185607"
+          ],
+          []
+        ],
+        "2000344": [
+          "Svartedalens vildmarksområde",
+          [
+            "Q18333147"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-34",
+      "name": "Långviksskär",
+      "category": "Versioner",
+      "status": "review",
+      "nvrid": [
+        "2000876"
+      ],
+      "githubIssues": [
+        34
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera vilket delområde som upphävts och vilka regler som återstår.",
+      "baseline": {
+        "2000876": [
+          "Långviksskär",
+          [
+            "Q10572699"
+          ],
+          [
+            "relation/10626308"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-37",
+      "name": "Malingsbo-Kloten",
+      "category": "Identitet",
+      "status": "review",
+      "nvrid": [
+        "2000023",
+        "2002595",
+        "2002711"
+      ],
+      "githubIssues": [
+        37
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Skilj naturvårdsområde från naturreservat och följ länens delområden.",
+      "baseline": {
+        "2000023": [
+          null,
+          [
+            "Q142109541"
+          ],
+          [
+            "relation/21962453",
+            "relation/305353"
+          ]
+        ],
+        "2002595": [
+          null,
+          [
+            "Q142109326"
+          ],
+          [
+            "relation/15462199"
+          ]
+        ],
+        "2002711": [
+          null,
+          [
+            "Q10575924"
+          ],
+          [
+            "relation/303974"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-122",
+      "name": "Bredfjället",
+      "category": "Identitet",
+      "status": "review",
+      "nvrid": [
+        "2000372"
+      ],
+      "githubIssues": [
+        122
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Avgör om utökningen är en del av det befintliga reservatet. Kontrollera OSM-relationerna.",
+      "baseline": {
+        "2000372": [
+          "Bredfjället",
+          [
+            "Q10435025"
+          ],
+          [
+            "relation/10294724"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-19",
+      "name": "Ändebol",
+      "category": "OSM",
+      "status": "closed",
+      "nvrid": [
+        "2058845"
+      ],
+      "githubIssues": [
+        19
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Ärendet om möjliga OSM-dubbletter är stängt. Kontrollera på nytt om kopplingarna ändras.",
+      "baseline": {
+        "2058845": [
+          "Ändebol",
+          [
+            "Q124458709"
+          ],
+          [
+            "relation/18225056"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-8",
+      "name": "Älvravinerna",
+      "category": "OSM",
+      "status": "review",
+      "nvrid": [
+        "2002062"
+      ],
+      "githubIssues": [
+        8
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om separata delytor ingår i samma OSM-relation.",
+      "baseline": {
+        "2002062": [
+          "Älvravinerna",
+          [
+            "Q30168759"
+          ],
+          [
+            "relation/20234283"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-26",
+      "name": "Puolamarova",
+      "category": "Identitet",
+      "status": "review",
+      "nvrid": [
+        "2023450",
+        "2200065"
+      ],
+      "githubIssues": [
+        26
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om ID avser skilda administrativa delar eller beslut innan posterna räknas ihop.",
+      "baseline": {
+        "2023450": [
+          "Puolamarova",
+          [
+            "Q30160560"
+          ],
+          [
+            "way/1574806188"
+          ]
+        ],
+        "2200065": [
+          "Puolamarova",
+          [
+            "Q30160560"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-42",
+      "name": "Långvattnet",
+      "category": "Identitet",
+      "status": "review",
+      "nvrid": [
+        "2001208",
+        "2000491"
+      ],
+      "githubIssues": [
+        42
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om ID avser skilda administrativa delar eller beslut innan posterna räknas ihop.",
+      "baseline": {
+        "2001208": [
+          "Långvattnet",
+          [
+            "Q30162517"
+          ],
+          [
+            "relation/7625022"
+          ]
+        ],
+        "2000491": [
+          "Långvattnet",
+          [
+            "Q30186543"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-43",
+      "name": "Helvetesbrännan",
+      "category": "Identitet",
+      "status": "review",
+      "nvrid": [
+        "2000690",
+        "2000915"
+      ],
+      "githubIssues": [
+        43
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om ID avser skilda administrativa delar eller beslut innan posterna räknas ihop.",
+      "baseline": {
+        "2000690": [
+          "Helvetesbrännan",
+          [
+            "Q30159148"
+          ],
+          []
+        ],
+        "2000915": [
+          "Helvetesbrännan",
+          [
+            "Q10520638"
+          ],
+          [
+            "relation/10248895"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-20",
+      "name": "Björklångens naturreservat",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2201887"
+      ],
+      "githubIssues": [
+        20
+      ],
+      "osmNotes": [
+        "5612243"
+      ],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2201887": [
+          "Björklångens naturreservat",
+          [
+            "Q141965897"
+          ],
+          [
+            "relation/22232107"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-40",
+      "name": "Orsberget-Malmmyrberget",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2051538"
+      ],
+      "githubIssues": [
+        40
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2051538": [
+          "Orsberget-Malmmyrberget",
+          [
+            "Q133794735"
+          ],
+          [
+            "way/1580040862"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-44",
+      "name": "Persgärde",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2000077"
+      ],
+      "githubIssues": [
+        44
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2000077": [
+          "Persgärde",
+          [
+            "Q19978374"
+          ],
+          [
+            "relation/3846882"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-48",
+      "name": "Stora Korpimäki",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2001159"
+      ],
+      "githubIssues": [
+        48
+      ],
+      "osmNotes": [
+        "5642561"
+      ],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2001159": [
+          "Stora Korpimäki",
+          [
+            "Q10681042"
+          ],
+          [
+            "relation/9787986"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-49",
+      "name": "Västra märgelgraven",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2000116"
+      ],
+      "githubIssues": [
+        49
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2000116": [
+          "Västra märgelgraven",
+          [
+            "Q30172276"
+          ],
+          [
+            "way/102775357"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-54",
+      "name": "Björkelycke",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2045810"
+      ],
+      "githubIssues": [
+        54
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2045810": [
+          "Björkelycke",
+          [
+            "Q55692882"
+          ],
+          [
+            "relation/11699826"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-59",
+      "name": "Slättö sand",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2002342"
+      ],
+      "githubIssues": [
+        59
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2002342": [
+          "Slättö sand",
+          [
+            "Q10671840"
+          ],
+          [
+            "relation/11350788"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-62",
+      "name": "Fisklösemossen",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2049221"
+      ],
+      "githubIssues": [
+        62
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2049221": [
+          "Fisklösemossen",
+          [
+            "Q89088450"
+          ],
+          [
+            "way/1329305702"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-64",
+      "name": "Utökning Kållands  skärgårdars naturreservat - nvrid=2000364",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2000364"
+      ],
+      "githubIssues": [
+        64
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2000364": [
+          null,
+          [
+            "Q10552006"
+          ],
+          [
+            "way/66016357"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-65",
+      "name": "Högakull",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2002344"
+      ],
+      "githubIssues": [
+        65
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2002344": [
+          "Högakull",
+          [
+            "Q29579986"
+          ],
+          [
+            "way/99537761"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-87",
+      "name": "Hökesån Lampen",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2056721"
+      ],
+      "githubIssues": [
+        87
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2056721": [
+          "Hökesån Lampen",
+          [
+            "Q124373305"
+          ],
+          [
+            "relation/16843351"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-89",
+      "name": "Stärnö-Boön",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2042809"
+      ],
+      "githubIssues": [
+        89
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2042809": [
+          "Stärnö-Boön",
+          [
+            "Q19978711"
+          ],
+          [
+            "relation/12590552"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-98",
+      "name": "Nenävuoma",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2023889"
+      ],
+      "githubIssues": [
+        98
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2023889": [
+          "Nenävuoma",
+          [
+            "Q30161218"
+          ],
+          [
+            "relation/7618893"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-99",
+      "name": "Paljaskero",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2022749"
+      ],
+      "githubIssues": [
+        99
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2022749": [
+          "Paljaskero",
+          [
+            "Q30159166"
+          ],
+          [
+            "way/529123565"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-100",
+      "name": "Prästamarken",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2013489"
+      ],
+      "githubIssues": [
+        100
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2013489": [
+          "Prästamarken",
+          [
+            "Q19978408"
+          ],
+          [
+            "way/100654696"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-102",
+      "name": "Teleborg",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2002582"
+      ],
+      "githubIssues": [
+        102
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2002582": [
+          "Teleborg",
+          [
+            "Q18333857"
+          ],
+          [
+            "relation/1436187"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-103",
+      "name": "Vesslunda",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2002023"
+      ],
+      "githubIssues": [
+        103
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2002023": [
+          "Vesslunda",
+          [
+            "Q10714629"
+          ],
+          [
+            "relation/11380335"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-107",
+      "name": "Kuröds skalbankar",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2000749"
+      ],
+      "githubIssues": [
+        107
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2000749": [
+          "Kuröds skalbankar",
+          [
+            "Q18291478"
+          ],
+          [
+            "relation/23067839"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-109",
+      "name": "Storasjöområdet",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2002398"
+      ],
+      "githubIssues": [
+        109
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2002398": [
+          "Storasjöområdet",
+          [
+            "Q29579956"
+          ],
+          [
+            "way/1593303387"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-111",
+      "name": "Fylleryd",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2002583"
+      ],
+      "githubIssues": [
+        111
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2002583": [
+          "Fylleryd",
+          [
+            "Q29579917"
+          ],
+          [
+            "relation/1436188"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-114",
+      "name": "Turpas",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2001267"
+      ],
+      "githubIssues": [
+        114
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2001267": [
+          "Turpas",
+          [
+            "Q30170868"
+          ],
+          [
+            "way/529123959"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-124",
+      "name": "Limstensgruvorna",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2055301"
+      ],
+      "githubIssues": [
+        124
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2055301": [
+          "Limstensgruvorna",
+          [
+            "Q124613270"
+          ],
+          [
+            "relation/15579996"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-125",
+      "name": "Knalla",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2014983"
+      ],
+      "githubIssues": [
+        125
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2014983": [
+          "Knalla",
+          [
+            "Q30166119"
+          ],
+          [
+            "relation/17605040"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-135",
+      "name": "Mjällbjär",
+      "category": "Geometri",
+      "status": "review",
+      "nvrid": [
+        "2003045"
+      ],
+      "githubIssues": [
+        135
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Jämför beslutsbilagan med den registrerade gränsen, OSM och Commons. Kontrollera datum före ändring.",
+      "baseline": {
+        "2003045": [
+          "Mjällbjär",
+          [
+            "Q18292342"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "gh-52",
+      "name": "Hansta",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000140"
+      ],
+      "githubIssues": [
+        52
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000140": [
+          "Hansta",
+          [
+            "Q18290510"
+          ],
+          [
+            "relation/10627923"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-53",
+      "name": "Uggleberget",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000821"
+      ],
+      "githubIssues": [
+        53
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000821": [
+          "Uggleberget",
+          [
+            "Q18334277"
+          ],
+          [
+            "way/65991263"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-60",
+      "name": "Vändleberget",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2003041"
+      ],
+      "githubIssues": [
+        60
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2003041": [
+          "Vändleberget",
+          [
+            "Q30202857"
+          ],
+          [
+            "way/43189860"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-84",
+      "name": "Årenäs-Tostekulla lövskogar",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000399"
+      ],
+      "githubIssues": [
+        84,
+        85
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000399": [
+          "Årenäs-Tostekulla lövskogar",
+          [
+            "Q18335214"
+          ],
+          [
+            "relation/10277722"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-90",
+      "name": "Ed 3:1",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000516"
+      ],
+      "githubIssues": [
+        90
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000516": [
+          "Ed 3:1",
+          [
+            "Q18288789"
+          ],
+          [
+            "way/66000284"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-91",
+      "name": "Äng",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000530"
+      ],
+      "githubIssues": [
+        91
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000530": [
+          "Äng",
+          [
+            "Q18335270"
+          ],
+          [
+            "way/66000313"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-92",
+      "name": "Klåverön",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000789"
+      ],
+      "githubIssues": [
+        92
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000789": [
+          "Klåverön",
+          [
+            "Q142360517"
+          ],
+          [
+            "relation/1026579"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-93",
+      "name": "Tingvallamossen",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000543"
+      ],
+      "githubIssues": [
+        93
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000543": [
+          "Tingvallamossen",
+          [
+            "Q10698290"
+          ],
+          [
+            "relation/10307495"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-94",
+      "name": "Torstjärnskogen",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2027949"
+      ],
+      "githubIssues": [
+        94
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2027949": [
+          "Torstjärnskogen",
+          [
+            "Q18334038"
+          ],
+          [
+            "way/255331168"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-95",
+      "name": "Norra Båsane",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000537"
+      ],
+      "githubIssues": [
+        95
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000537": [
+          "Norra Båsane",
+          [
+            "Q18589711"
+          ],
+          [
+            "way/66000250"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-96",
+      "name": "Huvudskär",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2002297"
+      ],
+      "githubIssues": [
+        96
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2002297": [
+          "Huvudskär",
+          [
+            "Q142387633"
+          ],
+          [
+            "relation/1463779"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-97",
+      "name": "Kopparholmarna",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2023650"
+      ],
+      "githubIssues": [
+        97
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2023650": [
+          "Kopparholmarna",
+          [
+            "Q30162367"
+          ],
+          [
+            "relation/11698471"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-101",
+      "name": "Garnanäs",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2043228"
+      ],
+      "githubIssues": [
+        101
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2043228": [
+          "Garnanäs",
+          [
+            "Q30208445"
+          ],
+          [
+            "relation/12568061"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-104",
+      "name": "Sunnanå",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2013317"
+      ],
+      "githubIssues": [
+        104
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2013317": [
+          "Sunnanå",
+          [
+            "Q19978728"
+          ],
+          [
+            "relation/1023220"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-105",
+      "name": "Kroppefjäll",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000563"
+      ],
+      "githubIssues": [
+        105
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000563": [
+          "Kroppefjäll",
+          [
+            "Q2045017"
+          ],
+          [
+            "relation/10254621"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-108",
+      "name": "Kuröds skalbankar",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000749"
+      ],
+      "githubIssues": [
+        108
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000749": [
+          "Kuröds skalbankar",
+          [
+            "Q18291478"
+          ],
+          [
+            "relation/23067839"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-115",
+      "name": "Vidingsjöskogen",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2001764"
+      ],
+      "githubIssues": [
+        115
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2001764": [
+          "Vidingsjöskogen",
+          [
+            "Q29579994"
+          ],
+          [
+            "way/102865144"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-116",
+      "name": "Ullstämmaskogen",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2001765"
+      ],
+      "githubIssues": [
+        116
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2001765": [
+          "Ullstämmaskogen",
+          [
+            "Q30171411"
+          ],
+          [
+            "way/102864639"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-117",
+      "name": "Vrinneviskogen",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2001776"
+      ],
+      "githubIssues": [
+        117
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2001776": [
+          "Vrinneviskogen",
+          [
+            "Q29580000"
+          ],
+          [
+            "way/102865465"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-118",
+      "name": "Hjärterön",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000731"
+      ],
+      "githubIssues": [
+        118
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000731": [
+          "Hjärterön",
+          [
+            "Q18816540"
+          ],
+          [
+            "relation/1026275"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-119",
+      "name": "Jorefjorden",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000732"
+      ],
+      "githubIssues": [
+        119
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000732": [
+          "Jorefjorden",
+          [
+            "Q19977923"
+          ],
+          [
+            "relation/11384286"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-120",
+      "name": "Södra Harska",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000734"
+      ],
+      "githubIssues": [
+        120
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000734": [
+          "Södra Harska",
+          [
+            "Q18333747"
+          ],
+          [
+            "way/66105146"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gh-121",
+      "name": "Ulön-Dannemark",
+      "category": "Dokumentlänkar",
+      "status": "review",
+      "nvrid": [
+        "2000733"
+      ],
+      "githubIssues": [
+        121
+      ],
+      "osmNotes": [],
+      "versionSection": "",
+      "review": "Kontrollera om den rapporterade länken fungerar, leder till rätt dokument och finns i metadata.",
+      "baseline": {
+        "2000733": [
+          "Ulön-Dannemark",
+          [
+            "Q18816528"
+          ],
+          []
+        ]
+      }
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "SPARQL WD som saknar OSM",
+      "state": "open",
+      "updated": "2026-02-11T18:49:00Z"
+    },
+    {
+      "number": 2,
+      "title": "Koppla en iNaturalist place till motsvarande objekt i Wikidata",
+      "state": "open",
+      "updated": "2026-02-13T12:07:04Z"
+    },
+    {
+      "number": 3,
+      "title": "Skyddade områden: naturreservat",
+      "state": "open",
+      "updated": "2026-02-13T17:04:10Z"
+    },
+    {
+      "number": 4,
+      "title": "Automatch WD <-> OSM",
+      "state": "open",
+      "updated": "2026-12-16T20:52:49Z"
+    },
+    {
+      "number": 5,
+      "title": "Missing P856 www",
+      "state": "open",
+      "updated": "2026-02-18T07:58:52Z"
+    },
+    {
+      "number": 6,
+      "title": "JOSM för att uppdatera ref:NRVID i OS",
+      "state": "open",
+      "updated": "2026-02-18T15:40:05Z"
+    },
+    {
+      "number": 7,
+      "title": "Skapa version 2 karta",
+      "state": "open",
+      "updated": "2026-02-22T10:38:35Z"
+    },
+    {
+      "number": 8,
+      "title": "Skapa OSM relationer för Naturreservat som består av flera delar",
+      "state": "open",
+      "updated": "2026-02-22T12:16:37Z"
+    },
+    {
+      "number": 9,
+      "title": "Fråga Naturvårdsverket ändringshantering på Naturreservat",
+      "state": "open",
+      "updated": "2026-11-30T19:59:31Z"
+    },
+    {
+      "number": 11,
+      "title": "Skapa och vidareutveckla en öppen webbplats som jämför svenska naturreservat i Naturvårdsregistret, OpenStreetMap och Wikidata",
+      "state": "open",
+      "updated": "2026-11-01T06:43:11Z"
+    },
+    {
+      "number": 12,
+      "title": "Versionshantering NRVID 2200054 Dalbotorpsravinerna",
+      "state": "open",
+      "updated": "2026-11-01T09:03:40Z"
+    },
+    {
+      "number": 13,
+      "title": "Spårbar livscykel och öppen ChangeStream för Naturvårdsregistret",
+      "state": "open",
+      "updated": "2026-11-01T09:02:43Z"
+    },
+    {
+      "number": 14,
+      "title": "UC-02: Jämföra tidigare och ny gräns för ett naturreservat",
+      "state": "open",
+      "updated": "2026-11-01T09:03:09Z"
+    },
+    {
+      "number": 15,
+      "title": "UC-05: Följ beslut som upphävs och ersätts av ett nytt beslut",
+      "state": "open",
+      "updated": "2026-11-01T09:03:58Z"
+    },
+    {
+      "number": 16,
+      "title": "UC-06: Spåra samband när ett skyddat område får nytt NVRID",
+      "state": "open",
+      "updated": "2026-11-01T09:04:47Z"
+    },
+    {
+      "number": 17,
+      "title": "UC-09: Spåra rättelser av felaktiga registeruppgifter",
+      "state": "open",
+      "updated": "2026-11-01T09:05:27Z"
+    },
+    {
+      "number": 18,
+      "title": "Naturvårdsregistret: länkar och språk för reservatens webbplatser och föreskrifter",
+      "state": "open",
+      "updated": "2026-11-01T10:27:23Z"
+    },
+    {
+      "number": 19,
+      "title": "Möjliga dubbletter i OSM – Ändebols naturreservat (NVR-ID 2058845) 21847694 18225056",
+      "state": "closed",
+      "updated": "2026-11-01T20:43:24Z"
+    },
+    {
+      "number": 20,
+      "title": "Björklångens naturreservat geojson 2201887",
+      "state": "open",
+      "updated": "2026-11-02T00:39:40Z"
+    },
+    {
+      "number": 21,
+      "title": "Sparreholms ekhagar 2201798 2002407 2201331",
+      "state": "open",
+      "updated": "2026-11-02T11:52:47Z"
+    },
+    {
+      "number": 22,
+      "title": "Vivattnet 2201171 2046454",
+      "state": "open",
+      "updated": "2026-11-02T22:26:02Z"
+    },
+    {
+      "number": 23,
+      "title": "Hästholmarna: överlappande naturreservat och Natura 2000-område",
+      "state": "open",
+      "updated": "2026-11-03T06:39:09Z"
+    },
+    {
+      "number": 24,
+      "title": "Billingemölla: skilj Natura 2000 från naturreservat och spåra ändringar över tid",
+      "state": "open",
+      "updated": "2026-11-03T09:13:25Z"
+    },
+    {
+      "number": 25,
+      "title": "Billingemölla  2001491 2065843 99,99 % av den äldre geometrin ligger inom den nyare",
+      "state": "open",
+      "updated": "2026-11-04T03:19:16Z"
+    },
+    {
+      "number": 26,
+      "title": "Puolamarova  nvrid=2023450 2200065",
+      "state": "open",
+      "updated": "2026-11-04T09:06:07Z"
+    },
+    {
+      "number": 27,
+      "title": "Överlappande Naturreservat måste hanteras i metadata",
+      "state": "open",
+      "updated": "2026-11-04T12:09:51Z"
+    },
+    {
+      "number": 28,
+      "title": "Hur hanteras platser med tältförbjud mer än sju dygn i Metadatat för Nämdöskärgårdens nationalpark",
+      "state": "open",
+      "updated": "2026-11-12T04:34:56Z"
+    },
+    {
+      "number": 29,
+      "title": "Kommunala naturreservat med OSM lst:ref",
+      "state": "open",
+      "updated": "2026-12-16T20:52:50Z"
+    },
+    {
+      "number": 30,
+      "title": "Semantiskt stöd för kopplad till",
+      "state": "open",
+      "updated": "2026-11-04T14:23:20Z"
+    },
+    {
+      "number": 31,
+      "title": "Jönsaskogen NVRID 2005644 2005644",
+      "state": "open",
+      "updated": "2026-11-04T15:09:15Z"
+    },
+    {
+      "number": 32,
+      "title": "Skapa Commons Data",
+      "state": "closed",
+      "updated": "2026-11-05T17:54:18Z"
+    },
+    {
+      "number": 33,
+      "title": "Historisk tidslinje av hanteringen av Naturvårdsverket och data om Naturreservat",
+      "state": "open",
+      "updated": "2026-11-05T16:57:14Z"
+    },
+    {
+      "number": 34,
+      "title": "Långviksskärs naturreservat NRVID 2000876",
+      "state": "open",
+      "updated": "2026-11-14T15:35:30Z"
+    },
+    {
+      "number": 35,
+      "title": "Uppföljning av Naturvårdsverkets löften från april 2026 – begäran om handlingar kring öppna geodata och versionshantering",
+      "state": "open",
+      "updated": "2026-11-11T14:55:14Z"
+    },
+    {
+      "number": 36,
+      "title": "NVRID ↔ Lantmäteriets UUID – hur synkroniseras identifierare, beslut och geometrier mellan myndigheterna?",
+      "state": "open",
+      "updated": "2026-11-09T09:58:29Z"
+    },
+    {
+      "number": 37,
+      "title": "Malingsbo-Klotens naturreservat",
+      "state": "open",
+      "updated": "2026-11-11T13:06:54Z"
+    },
+    {
+      "number": 38,
+      "title": "Länkade data och ansvar vid källan",
+      "state": "open",
+      "updated": "2026-11-11T12:46:38Z"
+    },
+    {
+      "number": 39,
+      "title": "Billingemölla naturreservat nvrid=2001491 och 2065843",
+      "state": "open",
+      "updated": "2026-11-14T15:33:29Z"
+    },
+    {
+      "number": 40,
+      "title": "Orsberget-Malmmyrbergets naturreservat nrvid 2051538",
+      "state": "open",
+      "updated": "2026-11-17T05:51:37Z"
+    },
+    {
+      "number": 41,
+      "title": "Granlandet NVR-id:\t2001012",
+      "state": "open",
+      "updated": "2026-11-18T09:41:08Z"
+    },
+    {
+      "number": 42,
+      "title": "Långvattnet naturreservat i 2 kommuner NRVID",
+      "state": "open",
+      "updated": "2026-11-19T06:15:17Z"
+    },
+    {
+      "number": 43,
+      "title": "Helvetesbrännan NVRID 2000690 2000915",
+      "state": "open",
+      "updated": "2026-11-19T06:31:08Z"
+    },
+    {
+      "number": 44,
+      "title": "Ny geometri Persgärde naturreservat nvrid 2000077",
+      "state": "open",
+      "updated": "2026-11-20T07:21:28Z"
+    },
+    {
+      "number": 45,
+      "title": "Länkröta: Naturvårdsverket byter domän utan HTTP-redirect – nvpub.vic-metria.nu",
+      "state": "open",
+      "updated": "2026-11-20T07:48:15Z"
+    },
+    {
+      "number": 46,
+      "title": "Kalvtjärnarna 2201200 2001856",
+      "state": "open",
+      "updated": "2026-11-30T08:38:53Z"
+    },
+    {
+      "number": 47,
+      "title": "Tunderåsen 2001164 ny geometri",
+      "state": "open",
+      "updated": "2026-11-21T08:07:08Z"
+    },
+    {
+      "number": 48,
+      "title": "Ny geometri Stora Korpimäki nvrid=2001159",
+      "state": "open",
+      "updated": "2026-11-21T08:21:03Z"
+    },
+    {
+      "number": 49,
+      "title": "Ny geometri Västra märgelgraven nvrid=2000116",
+      "state": "open",
+      "updated": "2026-11-24T02:06:51Z"
+    },
+    {
+      "number": 50,
+      "title": "Fel metadata Jönsaskogen har dubbla NVR-id: 2200052 2005644 ingen tydlig versionshantering",
+      "state": "open",
+      "updated": "2026-12-16T08:06:08Z"
+    },
+    {
+      "number": 51,
+      "title": "Länkröta: Naturreservatens dokument behöver länkar i metadata och omdirigeringar vid flytt",
+      "state": "open",
+      "updated": "2026-11-24T12:06:05Z"
+    },
+    {
+      "number": 52,
+      "title": "Länkröta Hansta naturreservat",
+      "state": "open",
+      "updated": "2026-11-24T12:07:17Z"
+    },
+    {
+      "number": 53,
+      "title": "Länkröta Uggleberget",
+      "state": "open",
+      "updated": "2026-11-24T13:00:09Z"
+    },
+    {
+      "number": 54,
+      "title": "Björkelycke beslut utvidgn m bilaga 1_4_20260512 - 2045810",
+      "state": "open",
+      "updated": "2026-11-27T14:14:52Z"
+    },
+    {
+      "number": 55,
+      "title": "Namnbyte och utökning med samma NRVID 2004585",
+      "state": "open",
+      "updated": "2026-11-27T18:56:11Z"
+    },
+    {
+      "number": 56,
+      "title": "Ändrad geometri Linderödsåsens nordsluttning - nvrid 2004585",
+      "state": "open",
+      "updated": "2026-12-03T21:34:49Z"
+    },
+    {
+      "number": 57,
+      "title": "Trustworthy biodiversity markets require interoperable FAIR and Linked Open Data",
+      "state": "open",
+      "updated": "2026-11-30T20:03:46Z"
+    },
+    {
+      "number": 58,
+      "title": "Things not String",
+      "state": "open",
+      "updated": "2026-11-28T12:35:09Z"
+    },
+    {
+      "number": 59,
+      "title": "Ny geometri \tSlättö sand nvrid 2002342",
+      "state": "open",
+      "updated": "2026-11-29T07:29:28Z"
+    },
+    {
+      "number": 60,
+      "title": "Länkröta Vändleberget",
+      "state": "open",
+      "updated": "2026-11-29T12:59:40Z"
+    },
+    {
+      "number": 61,
+      "title": "Publicera tillträdesförbud som maskinläsbara föreskrifter med geometri och giltighetstid",
+      "state": "open",
+      "updated": "2026-11-29T15:04:51Z"
+    },
+    {
+      "number": 62,
+      "title": "Utvidgning Fisklösemossen nvrid=2049221",
+      "state": "open",
+      "updated": "2026-11-30T20:50:44Z"
+    },
+    {
+      "number": 63,
+      "title": "Geodatarådet - pågående arbete med en API- vägledning hindrar Naturvårdsverket?",
+      "state": "closed",
+      "updated": "2026-12-16T23:23:10Z"
+    },
+    {
+      "number": 64,
+      "title": "Utökning Kållands  skärgårdars naturreservat - nvrid=2000364",
+      "state": "open",
+      "updated": "2026-12-01T10:30:54Z"
+    },
+    {
+      "number": 65,
+      "title": "Ändrad utbredning Högakull - nvrid=2002344",
+      "state": "open",
+      "updated": "2026-12-01T17:24:49Z"
+    },
+    {
+      "number": 66,
+      "title": "Fråga till Geodatarådet: kompetens, mandat och länkade data för skyddad natur",
+      "state": "open",
+      "updated": "2026-12-08T10:36:14Z"
+    },
+    {
+      "number": 67,
+      "title": "Näringslivets arbete med biologisk mångfald",
+      "state": "open",
+      "updated": "2026-12-01T22:41:00Z"
+    },
+    {
+      "number": 68,
+      "title": "Ändringshantering för skyddade områden – lär av Natura 2000 och EU 2023/2806",
+      "state": "open",
+      "updated": "2026-12-02T07:14:08Z"
+    },
+    {
+      "number": 69,
+      "title": "Användningsfall: Får jag gå in här på ett visst datum?",
+      "state": "open",
+      "updated": "2026-12-02T10:33:42Z"
+    },
+    {
+      "number": 70,
+      "title": "Användningsfall: Finns det en säkerhetsvarning längs leden?",
+      "state": "open",
+      "updated": "2026-12-02T10:34:12Z"
+    },
+    {
+      "number": 71,
+      "title": "Användningsfall: Var är stigen blockerad?",
+      "state": "open",
+      "updated": "2026-12-02T10:34:26Z"
+    },
+    {
+      "number": 72,
+      "title": "Användningsfall: Vad har ändrats mellan myndigheternas geodata?",
+      "state": "open",
+      "updated": "2026-12-02T10:34:36Z"
+    },
+    {
+      "number": 73,
+      "title": "Användningsfall: Kan en BNG-bedömning återskapas?",
+      "state": "open",
+      "updated": "2026-12-02T10:34:48Z"
+    },
+    {
+      "number": 74,
+      "title": "Användningsfall: Upptäcka nya reservat i Wikidata och OSM",
+      "state": "open",
+      "updated": "2026-12-16T20:52:51Z"
+    },
+    {
+      "number": 75,
+      "title": "Användningsfall: Hitta saknade kopplingar mellan NVRID, Wikidata och OSM",
+      "state": "open",
+      "updated": "2026-12-16T20:52:51Z"
+    },
+    {
+      "number": 76,
+      "title": "Användningsfall: Upptäcka ändrade reservatsgränser",
+      "state": "open",
+      "updated": "2026-12-02T10:40:20Z"
+    },
+    {
+      "number": 77,
+      "title": "Användningsfall: Hantera upphävda, delade och sammanslagna områden",
+      "state": "open",
+      "updated": "2026-12-02T10:40:23Z"
+    },
+    {
+      "number": 78,
+      "title": "Användningsfall: Granska avvikelser mellan Naturvårdsverket, Wikidata och OSM",
+      "state": "open",
+      "updated": "2026-12-16T20:52:52Z"
+    },
+    {
+      "number": 79,
+      "title": "Användningsfall: Förbereda en granskbar redigering för Wikidata och OSM",
+      "state": "open",
+      "updated": "2026-12-16T20:52:53Z"
+    },
+    {
+      "number": 80,
+      "title": "Användningsfall: Följa upp egna redigeringar i kartan och statistiken",
+      "state": "open",
+      "updated": "2026-12-02T10:40:44Z"
+    },
+    {
+      "number": 81,
+      "title": "Användningsfall: Upptäcka nya och ändrade föreskrifter",
+      "state": "open",
+      "updated": "2026-12-02T10:40:47Z"
+    },
+    {
+      "number": 82,
+      "title": "Användningsfall: Jämför två versioner av text och geografi",
+      "state": "open",
+      "updated": "2026-12-02T11:17:32Z"
+    },
+    {
+      "number": 83,
+      "title": "Användningsfall: Prenumerera på förändringar i skyddad natur",
+      "state": "open",
+      "updated": "2026-12-02T11:17:57Z"
+    },
+    {
+      "number": 84,
+      "title": "Länkröta Årenäs-Tostakulla lövskogars naturreservat - nvrid 2000399",
+      "state": "open",
+      "updated": "2026-12-02T12:39:20Z"
+    },
+    {
+      "number": 85,
+      "title": "Länkröta Årenäs-Tostekulla lövskogar naturreservat - NVRID 2000399",
+      "state": "open",
+      "updated": "2026-12-05T07:41:57Z"
+    },
+    {
+      "number": 86,
+      "title": "Användningsfall: Koppla vandringsled och ledetapp till naturreservat",
+      "state": "open",
+      "updated": "2026-12-02T15:37:25Z"
+    },
+    {
+      "number": 87,
+      "title": "Utökning Hökesån Lampen - NVRID 2056721",
+      "state": "open",
+      "updated": "2026-12-03T08:19:11Z"
+    },
+    {
+      "number": 88,
+      "title": "Create a new section: Norway vs Sweden – Benchmarking Digital Capabilities",
+      "state": "open",
+      "updated": "2026-12-03T19:51:38Z"
+    },
+    {
+      "number": 89,
+      "title": "Ändrat geometri https://www.openstreetmap.org/relation/12590552",
+      "state": "open",
+      "updated": "2026-12-03T22:14:49Z"
+    },
+    {
+      "number": 90,
+      "title": "Länkröta Ed 3:1, Skansen - NVRID 2000516",
+      "state": "open",
+      "updated": "2026-12-05T07:22:57Z"
+    },
+    {
+      "number": 91,
+      "title": "Länkröta Ängs naturreservat - nvrid 2000530",
+      "state": "open",
+      "updated": "2026-12-05T07:27:02Z"
+    },
+    {
+      "number": 92,
+      "title": "Länkröta  Klåveröns naturreservat - NVRID 2000789",
+      "state": "open",
+      "updated": "2026-12-05T07:34:47Z"
+    },
+    {
+      "number": 93,
+      "title": "Länkröta Tingvallamossen - nvrid 2000543",
+      "state": "open",
+      "updated": "2026-12-05T07:46:31Z"
+    },
+    {
+      "number": 94,
+      "title": "Länkröta Torstjärnskogen - nvrid 2027949",
+      "state": "open",
+      "updated": "2026-12-05T07:53:29Z"
+    },
+    {
+      "number": 95,
+      "title": "Länkröta Norra Båsane naturreservat - nvrid 2000537",
+      "state": "open",
+      "updated": "2026-12-05T07:59:51Z"
+    },
+    {
+      "number": 96,
+      "title": "Länkröta Huvudskär NVRID 2002297",
+      "state": "open",
+      "updated": "2026-12-05T12:03:07Z"
+    },
+    {
+      "number": 97,
+      "title": "Länkröta Kopparholmarna nrvid 2023650",
+      "state": "open",
+      "updated": "2026-12-07T06:52:40Z"
+    },
+    {
+      "number": 98,
+      "title": "Ny geometri Nenävuom - nvrid 2023889",
+      "state": "open",
+      "updated": "2026-12-07T10:29:44Z"
+    },
+    {
+      "number": 99,
+      "title": "Utökning Paljaskero - nvrid 2022749",
+      "state": "open",
+      "updated": "2026-12-07T11:14:34Z"
+    },
+    {
+      "number": 100,
+      "title": "Ny geometri Prästamarken nrvid 2013489",
+      "state": "open",
+      "updated": "2026-12-08T08:08:20Z"
+    },
+    {
+      "number": 101,
+      "title": "Länkröta Garnanäs - NVRID 2043228",
+      "state": "open",
+      "updated": "2026-12-08T10:44:19Z"
+    },
+    {
+      "number": 102,
+      "title": "Ny geometri Teleborg NVR-id: 2002582",
+      "state": "open",
+      "updated": "2026-12-10T09:28:39Z"
+    },
+    {
+      "number": 103,
+      "title": "Ny geometri Vesslunda NVR-id:\t2002023",
+      "state": "open",
+      "updated": "2026-12-10T11:48:05Z"
+    },
+    {
+      "number": 104,
+      "title": "Länkröta Sunnanö - NVRID 2013317",
+      "state": "open",
+      "updated": "2026-12-10T12:12:44Z"
+    },
+    {
+      "number": 105,
+      "title": "Länkröta Kroppefjäll - NVRID 2000563",
+      "state": "open",
+      "updated": "2026-12-10T12:19:23Z"
+    },
+    {
+      "number": 106,
+      "title": "Länkröta Sjöbotten - NVRID 2000563",
+      "state": "open",
+      "updated": "2026-12-10T12:25:32Z"
+    },
+    {
+      "number": 107,
+      "title": "Ny geometri Kuröds skalbankar - nvrid=2000749",
+      "state": "open",
+      "updated": "2026-12-11T08:44:57Z"
+    },
+    {
+      "number": 108,
+      "title": "Länkröta Kuröds skalbankar - nvrid 2000749",
+      "state": "open",
+      "updated": "2026-12-10T13:49:12Z"
+    },
+    {
+      "number": 109,
+      "title": "Ny geometri Storasjöområdet  nvrid 2002398",
+      "state": "open",
+      "updated": "2026-12-11T10:57:30Z"
+    },
+    {
+      "number": 110,
+      "title": "FAIR F1 och W3C PROV: Maskinläsbar versionshistorik för naturreservat",
+      "state": "open",
+      "updated": "2026-12-11T14:51:42Z"
+    },
+    {
+      "number": 111,
+      "title": "Ny geometri Fylleryds - nvrid 2002583",
+      "state": "open",
+      "updated": "2026-12-11T12:50:31Z"
+    },
+    {
+      "number": 112,
+      "title": "Tillgänglighet som öppna data – från samhällsbyggnadsbeslut till naturreservat, leder och rastplatser",
+      "state": "open",
+      "updated": "2026-12-11T14:45:58Z"
+    },
+    {
+      "number": 113,
+      "title": "Gör leveranskedjan spårbar från beställning till avveckling för naturreservat",
+      "state": "open",
+      "updated": "2026-12-12T16:21:34Z"
+    },
+    {
+      "number": 114,
+      "title": "Ny geometri  Turpas  nvrid=2001267",
+      "state": "open",
+      "updated": "2026-12-12T20:56:24Z"
+    },
+    {
+      "number": 115,
+      "title": "Länkröta  Vidingsjöskogen - nvrid 2001764",
+      "state": "open",
+      "updated": "2026-12-13T10:41:51Z"
+    },
+    {
+      "number": 116,
+      "title": "Länkröta Ullstämmaskogen - nvrid=2001765",
+      "state": "open",
+      "updated": "2026-12-13T10:47:10Z"
+    },
+    {
+      "number": 117,
+      "title": "Länkröta Vrinneviskogen - nvrid=2001776",
+      "state": "open",
+      "updated": "2026-12-13T11:12:07Z"
+    },
+    {
+      "number": 118,
+      "title": "Länkröta Hjärteröarkipelagen nvrid 2000731",
+      "state": "open",
+      "updated": "2026-12-13T22:56:15Z"
+    },
+    {
+      "number": 119,
+      "title": "Länkröta Jorefjorden - nvrid=2000732",
+      "state": "open",
+      "updated": "2026-12-13T23:05:31Z"
+    },
+    {
+      "number": 120,
+      "title": "Länkröta Södra Harskas  - nvrid=2000734 Länkröta föreskrifter",
+      "state": "open",
+      "updated": "2026-12-14T00:47:15Z"
+    },
+    {
+      "number": 121,
+      "title": "Länkröta Ulön-Dannemark - nvrid=2000733",
+      "state": "open",
+      "updated": "2026-12-14T00:57:12Z"
+    },
+    {
+      "number": 122,
+      "title": "Bredfjället (NVRID 2000372) – räknas utökningen från 1999 som ett eget naturreservat i OSM?",
+      "state": "open",
+      "updated": "2026-12-14T10:20:49Z"
+    },
+    {
+      "number": 123,
+      "title": "Digital samhällsbyggnadsprocess 2030 – har vi råd att vänta på att 290 kommuner lär sig använda AI?",
+      "state": "open",
+      "updated": "2026-12-14T12:14:16Z"
+    },
+    {
+      "number": 124,
+      "title": "Ändrad geometri Limstensgruvorna - NVR-id 2055301",
+      "state": "open",
+      "updated": "2026-12-14T22:24:46Z"
+    },
+    {
+      "number": 125,
+      "title": "Ändrad geometri Knalla - nrvid 2014983",
+      "state": "open",
+      "updated": "2026-12-15T08:21:49Z"
+    },
+    {
+      "number": 128,
+      "title": "OSM inkonsistens Svartedalens vildmarksområde nvrid 2001074",
+      "state": "open",
+      "updated": "2026-12-16T20:52:07Z"
+    },
+    {
+      "number": 129,
+      "title": "Naturreservat Sync – nationell konsistensmotor och Evergreen Findings enligt SAT Sync",
+      "state": "open",
+      "updated": "2026-12-16T20:54:43Z"
+    },
+    {
+      "number": 131,
+      "title": "Geodataområdet 2040 – förstå och följa upp Geodatarådets GAP-analys från 2023",
+      "state": "open",
+      "updated": "2026-12-16T21:03:11Z"
+    },
+    {
+      "number": 132,
+      "title": "Geodatarådet januari 2027 – kartlägg versionshantering, eventströmmar och API:er för externa identifierare",
+      "state": "open",
+      "updated": "2026-12-16T22:39:37Z"
+    },
+    {
+      "number": 133,
+      "title": "AI-agenter för co-creation och Findability – från informationssilos till kontinuerligt kvalitetssäkrad kunskap",
+      "state": "open",
+      "updated": "2026-12-16T23:35:57Z"
+    },
+    {
+      "number": 134,
+      "title": "Dialog med Naturvårdsverket – pågående arbete med naturreservat, datakvalitet och framtidens informationsförsörjning",
+      "state": "open",
+      "updated": "2026-12-17T07:23:15Z"
+    },
+    {
+      "number": 135,
+      "title": "Utvidgning Mjällbjär NVR-id:\t2003045",
+      "state": "open",
+      "updated": "2026-12-17T08:02:52Z"
+    },
+    {
+      "number": 136,
+      "title": "Skyddad Natur – identifierarbaserade direktlänkar till Natura 2000-områden (FAIR F1/A1)",
+      "state": "open",
+      "updated": "2026-12-17T09:12:57Z"
+    }
+  ]
+}
