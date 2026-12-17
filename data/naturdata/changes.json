@@ -1,76 +1,44 @@
 {
  "changes": {
-  "2000391": {
-   "osm": [
-    {
-     "way/66105742": {
-      "leisure": "nature_reserve",
-      "lst:area_ha": "97.26",
-      "lst:ref": "2000391",
-      "lst:tillkomst": "2001-01-05",
-      "name": "Valdalsbergens naturreservat",
-      "ref:NVRID": "2000391",
-      "wikidata": "Q18589769"
-     }
-    },
-    {
-     "way/66105742": {
-      "leisure": "nature_reserve",
-      "lst:area_ha": "97.26",
-      "lst:ref": "2000391",
-      "lst:tillkomst": "2001-01-05",
-      "name": "Valdalsbergens naturreservat",
-      "operator": "Västkuststiftelsen",
-      "protection_title": "Naturreservat",
-      "ref:NVRID": "2000391",
-      "wikidata": "Q18589769"
-     }
-    }
-   ]
-  },
-  "2000759": {
+  "2000406": {
    "flags": [
     [
-     "flera_OSM",
-     "granska_bakåtlänk"
+     "saknar_ref_NVRID",
+     "äldre_lst_revision"
     ],
-    []
+    [
+     "äldre_lst_revision"
+    ]
    ],
    "osm": [
     {
-     "relation/1026582": {
+     "relation/1026581": {
       "leisure": "nature_reserve",
-      "lst:area_ha": "2728.85",
-      "lst:ref": "2001074",
-      "lst:tillkomst": "1999-01-29",
-      "name": "Svartedalens naturreservat",
-      "ref:NVRID": "2000759",
-      "wikidata": "Q18333149"
-     },
-     "relation/11031357": {
-      "leisure": "nature_reserve",
-      "lst:area_ha": "15.1",
-      "lst:ref": "2000759",
-      "lst:tillkomst": "1969-10-10",
-      "name": "Svartedalens naturreservat",
-      "ref:NVRID": "2000759",
-      "wikidata": "Q18333149"
+      "lst:area_ha": "2461.52",
+      "lst:ref": "2000406",
+      "lst:reviderad": "20010404",
+      "lst:tillkomst": "2001-03-01",
+      "name": "Vättlefjälls naturreservat",
+      "wikidata": "Q10718509"
      }
     },
     {
-     "relation/11031357": {
+     "relation/1026581": {
       "leisure": "nature_reserve",
-      "lst:area_ha": "15.1",
-      "lst:ref": "2000759",
-      "lst:tillkomst": "1969-10-10",
-      "name": "Svartedalens naturreservat",
-      "ref:NVRID": "2000759",
-      "wikidata": "Q18333149"
+      "lst:area_ha": "2461.52",
+      "lst:ref": "2000406",
+      "lst:reviderad": "20010404",
+      "lst:tillkomst": "2001-03-01",
+      "name": "Vättlefjälls naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2000406",
+      "wikidata": "Q10718509"
      }
     }
    ]
   },
-  "2000785": {
+  "2000413": {
    "flags": [
     [
      "saknar_ref_NVRID"
@@ -79,55 +47,31 @@
    ],
    "osm": [
     {
-     "relation/10603395": {
+     "relation/10602638": {
       "leisure": "nature_reserve",
-      "lst:area_ha": "147.41",
-      "lst:ref": "2000785",
-      "lst:tillkomst": "1973-02-26",
-      "name": "Brattöns naturreservat",
-      "wikidata": "Q10434907"
+      "lst:area_ha": "24.16",
+      "lst:ref": "2000413",
+      "lst:tillkomst": "2001-10-15",
+      "name": "Gullbringa naturreservat",
+      "wikidata": "Q18290297"
      }
     },
     {
-     "relation/10603395": {
+     "relation/10602638": {
       "leisure": "nature_reserve",
-      "lst:area_ha": "147.41",
-      "lst:ref": "2000785",
-      "lst:tillkomst": "1973-02-26",
-      "name": "Brattöns naturreservat",
+      "lst:area_ha": "24.16",
+      "lst:ref": "2000413",
+      "lst:tillkomst": "2001-10-15",
+      "name": "Gullbringa naturreservat",
       "operator": "Västkuststiftelsen",
       "protection_title": "Naturreservat",
-      "ref:NVRID": "2000785",
-      "wikidata": "Q10434907"
+      "ref:NVRID": "2000413",
+      "wikidata": "Q18290297"
      }
     }
    ]
   },
-  "2001074": {
-   "flags": [
-    [
-     "bakåtlänk_utanför_urval",
-     "saknar_ref_NVRID"
-    ],
-    []
-   ],
-   "osm": [
-    {},
-    {
-     "relation/1026582": {
-      "leisure": "nature_reserve",
-      "lst:area_ha": "2728.85",
-      "lst:tillkomst": "1999-01-29",
-      "name": "Svartedalens naturreservat",
-      "operator": "Västkuststiftelsen",
-      "protection_title": "Naturreservat",
-      "ref:NVRID": "2001074",
-      "wikidata": "Q30185607"
-     }
-    }
-   ]
-  },
-  "2014205": {
+  "2000565": {
    "flags": [
     [
      "saknar_ref_NVRID"
@@ -136,44 +80,794 @@
    ],
    "osm": [
     {
-     "relation/3418956": {
+     "way/66027605": {
       "leisure": "nature_reserve",
-      "lst:area_ha": "186.94",
-      "lst:ref": "2014205",
-      "lst:tillkomst": "2011-02-10",
-      "name": "Långemossens naturreservat",
-      "wikidata": "Q18292080"
+      "lst:area_ha": "26.32",
+      "lst:ref": "2000565",
+      "lst:tillkomst": "1997-06-16",
+      "name": "Ramhultafallets naturreservat",
+      "wikidata": "Q18332125"
      }
     },
     {
-     "relation/3418956": {
+     "way/66027605": {
       "leisure": "nature_reserve",
-      "lst:area_ha": "186.94",
-      "lst:ref": "2014205",
-      "lst:tillkomst": "2011-02-10",
-      "name": "Långemossens naturreservat",
+      "lst:area_ha": "26.32",
+      "lst:ref": "2000565",
+      "lst:tillkomst": "1997-06-16",
+      "name": "Ramhultafallets naturreservat",
       "operator": "Västkuststiftelsen",
       "protection_title": "Naturreservat",
-      "ref:NVRID": "2014205",
-      "wikidata": "Q18292080"
+      "ref:NVRID": "2000565",
+      "wikidata": "Q18332125"
      }
     }
+   ]
+  },
+  "2000793": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/10294719": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "826.25",
+      "lst:ref": "2000793",
+      "lst:tillkomst": "1974-09-16",
+      "name": "Göta och Nordre älvs dalgångars naturreservat",
+      "wikidata": "Q18290393"
+     }
+    },
+    {
+     "relation/10294719": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "826.25",
+      "lst:ref": "2000793",
+      "lst:tillkomst": "1974-09-16",
+      "name": "Göta och Nordre älvs dalgångars naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2000793",
+      "wikidata": "Q18290393"
+     }
+    }
+   ]
+  },
+  "2000798": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/10303902": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2000798",
+      "name": "Delsjöområdets naturreservat",
+      "wikidata": "Q10468289"
+     }
+    },
+    {
+     "relation/10303902": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2000798",
+      "name": "Delsjöområdets naturreservat",
+      "operator": "Göteborgs kommun",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2000798",
+      "wikidata": "Q10468289"
+     }
+    }
+   ]
+  },
+  "2000805": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/10277723": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "2426.67",
+      "lst:ref": "2000805",
+      "lst:tillkomst": "1968-06-28",
+      "name": "Sandsjöbacka naturreservat",
+      "wikidata": "Q10661229"
+     }
+    },
+    {
+     "relation/10277723": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "2426.67",
+      "lst:ref": "2000805",
+      "lst:tillkomst": "1968-06-28",
+      "name": "Sandsjöbacka naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2000805",
+      "wikidata": "Q10661229"
+     }
+    }
+   ]
+  },
+  "2001398": {
+   "osm": [
+    {
+     "relation/1425155": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001398",
+      "name": "Skipås naturreservat",
+      "ref:NVRID": "2001398",
+      "wikidata": "Q10670222"
+     }
+    },
+    {
+     "relation/1425155": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001398",
+      "name": "Skipås naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001398",
+      "wikidata": "Q10670222"
+     }
+    }
+   ]
+  },
+  "2001401": {
+   "osm": [
+    {
+     "relation/1425164": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001401",
+      "name": "Steningskustens naturreservat",
+      "ref:NVRID": "2001401",
+      "wikidata": "Q10678521"
+     }
+    },
+    {
+     "relation/1425164": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001401",
+      "name": "Steningskustens naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001401",
+      "wikidata": "Q10678521"
+     }
+    }
+   ]
+  },
+  "2001955": {
+   "osm": [
+    {
+     "relation/10277724": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001955",
+      "name": "Sandsjöbacka naturreservat",
+      "ref:NVRID": "2001955",
+      "wikidata": "Q30169832"
+     }
+    },
+    {
+     "relation/10277724": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001955",
+      "name": "Sandsjöbacka naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001955",
+      "wikidata": "Q30169832"
+     }
+    }
+   ]
+  },
+  "2001965": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/99624960": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001965",
+      "name": "Svängehallar-Fjärehals naturreservat",
+      "wikidata": "Q18333578"
+     }
+    },
+    {
+     "way/99624960": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001965",
+      "name": "Svängehallar-Fjärehals naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001965",
+      "wikidata": "Q18333578"
+     }
+    }
+   ]
+  },
+  "2001969": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/1425160": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001969",
+      "name": "Malöns naturreservat",
+      "wikidata": "Q18292199"
+     }
+    },
+    {
+     "relation/1425160": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001969",
+      "name": "Malöns naturreservat",
+      "operator": "Onsala skifteslags naturvårdsstiftelse",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001969",
+      "wikidata": "Q18292199"
+     }
+    }
+   ]
+  },
+  "2001987": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/99624987": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001987",
+      "name": "Sumpafallens naturreservat",
+      "wikidata": "Q1354985"
+     }
+    },
+    {
+     "way/99624987": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001987",
+      "name": "Sumpafallens naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001987",
+      "wikidata": "Q1354985"
+     }
+    }
+   ]
+  },
+  "2001998": {
+   "osm": [
+    {
+     "way/99625529": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001998",
+      "name": "Gamla Köpstads naturreservat",
+      "ref:NVRID": "2001998",
+      "wikidata": "Q1970969"
+     }
+    },
+    {
+     "way/99625529": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2001998",
+      "name": "Gamla Köpstads naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2001998",
+      "wikidata": "Q1970969"
+     }
+    }
+   ]
+  },
+  "2002004": {
+   "osm": [
+    {
+     "way/99625792": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002004",
+      "name": "Bengtesgårdsängs naturreservat",
+      "ref:NVRID": "2002004",
+      "wikidata": "Q4887839"
+     }
+    },
+    {
+     "way/99625792": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002004",
+      "name": "Bengtesgårdsängs naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002004",
+      "wikidata": "Q4887839"
+     }
+    }
+   ]
+  },
+  "2002007": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/99625459": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002007",
+      "name": "Digesgårds naturreservat",
+      "wikidata": "Q10472430"
+     }
+    },
+    {
+     "way/99625459": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002007",
+      "name": "Digesgårds naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002007",
+      "wikidata": "Q10472430"
+     }
+    }
+   ]
+  },
+  "2002010": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/99624984": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002010",
+      "name": "Morups tånge naturreservat",
+      "wikidata": "Q10589475"
+     }
+    },
+    {
+     "way/99624984": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002010",
+      "name": "Morups tånge naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002010",
+      "wikidata": "Q10589475"
+     }
+    }
+   ]
+  },
+  "2002011": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/99625192": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002011",
+      "name": "Kättebo naturreservat",
+      "wikidata": "Q10551942"
+     }
+    },
+    {
+     "way/99625192": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002011",
+      "name": "Kättebo naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002011",
+      "wikidata": "Q10551942"
+     }
+    }
+   ]
+  },
+  "2002017": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/99625290": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002017",
+      "name": "Suseån-Hults naturreservat",
+      "wikidata": "Q10684197"
+     }
+    },
+    {
+     "way/99625290": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002017",
+      "name": "Suseån-Hults naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002017",
+      "wikidata": "Q10684197"
+     }
+    }
+   ]
+  },
+  "2002019": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/10277284": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002019",
+      "name": "Frodeparkens naturreservat",
+      "wikidata": "Q18289940"
+     }
+    },
+    {
+     "relation/10277284": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002019",
+      "name": "Frodeparkens naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002019",
+      "wikidata": "Q18289940"
+     }
+    }
+   ]
+  },
+  "2002020": {
+   "osm": [
+    {
+     "relation/1425166": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002020",
+      "name": "Grimsholmens naturreservat",
+      "ref:NVRID": "2002020",
+      "wikidata": "Q5609348"
+     }
+    },
+    {
+     "relation/1425166": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002020",
+      "name": "Grimsholmens naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002020",
+      "wikidata": "Q5609348"
+     }
+    }
+   ]
+  },
+  "2002578": {
+   "flags": [
+    [
+     "granska_QID",
+     "saknar_P402_P10689"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/99625085": {
+      "leisure": "nature_reserve",
+      "name": "Balgö naturvårdsområde",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturvårdsområde",
+      "ref:NVRID": "2002578",
+      "wikidata": "Q4129233"
+     }
+    },
+    {
+     "way/99625085": {
+      "leisure": "nature_reserve",
+      "name": "Balgö naturvårdsområde",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturvårdsområde",
+      "ref:NVRID": "2002578",
+      "wikidata": "Q108157211"
+     }
+    }
+   ],
+   "wd": [
+    {
+     "Q108157211": [
+      [],
+      []
+     ]
+    },
+    {
+     "Q108157211": [
+      [
+       "way/99625085"
+      ],
+      []
+     ]
+    }
+   ]
+  },
+  "2002579": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/1425167": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002579",
+      "name": "Fegens naturreservat",
+      "wikidata": "Q30204163"
+     }
+    },
+    {
+     "relation/1425167": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2002579",
+      "name": "Fegens naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002579",
+      "wikidata": "Q30204163"
+     }
+    }
+   ]
+  },
+  "2002587": {
+   "flags": [
+    [
+     "saknar_ref_NVRID",
+     "äldre_lst_revision"
+    ],
+    [
+     "äldre_lst_revision"
+    ]
+   ],
+   "osm": [
+    {
+     "relation/1425156": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "2074.235",
+      "lst:ref": "2002587",
+      "lst:reviderad": "20100316",
+      "lst:tillkomst": "20100310",
+      "name": "Fegen NR",
+      "wikidata": "Q30197540"
+     }
+    },
+    {
+     "relation/1425156": {
+      "leisure": "nature_reserve",
+      "lst:area_ha": "2074.235",
+      "lst:ref": "2002587",
+      "lst:reviderad": "20100316",
+      "lst:tillkomst": "20100310",
+      "name": "Fegen NR",
+      "operator": "Länsstyrelsen i Jönköpings län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2002587",
+      "wikidata": "Q30197540"
+     }
+    }
+   ]
+  },
+  "2010904": {
+   "flags": [
+    [
+     "saknar_ref_NVRID"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "relation/10277728": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2010904",
+      "name": "Älmebjärs naturreservat",
+      "wikidata": "Q10725643"
+     }
+    },
+    {
+     "relation/10277728": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2010904",
+      "name": "Älmebjärs naturreservat",
+      "operator": "Länsstyrelsen i Hallands län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2010904",
+      "wikidata": "Q10725643"
+     }
+    }
+   ]
+  },
+  "2025329": {
+   "osm": [
+    {
+     "way/797568041": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2025329",
+      "name": "Yxsjöns naturreservat",
+      "ref:NVRID": "2025329",
+      "wikidata": "Q29580019"
+     }
+    },
+    {
+     "way/797568041": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2025329",
+      "name": "Yxsjöns naturreservat",
+      "operator": "Västkuststiftelsen",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2025329",
+      "wikidata": "Q29580019"
+     }
+    }
+   ]
+  },
+  "2044656": {
+   "flags": [
+    [
+     "saknar_OSM_wikidata"
+    ],
+    []
+   ],
+   "osm": [
+    {
+     "way/659335899": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2044656",
+      "name": "Kärne",
+      "operator": "Länsstyrelsen i Örebro län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2044656"
+     }
+    },
+    {
+     "way/659335899": {
+      "leisure": "nature_reserve",
+      "lst:ref": "2044656",
+      "name": "Kärne",
+      "operator": "Länsstyrelsen i Örebro län",
+      "protection_title": "Naturreservat",
+      "ref:NVRID": "2044656",
+      "wikidata": "Q30199128"
+     }
+    }
+   ]
+  },
+  "2047399": {
+   "nv": [
+    [
+     "NR",
+     "Kallkälltegen",
+     89.61,
+     ""
+    ],
+    [
+     "NR",
+     "Kallkälltegen",
+     91.607,
+     ""
+    ]
+   ]
+  },
+  "2062281": {
+   "nv": [
+    [
+     "NR",
+     "Storberget",
+     333.953,
+     ""
+    ],
+    [
+     "NR",
+     "Storberget",
+     333.496,
+     ""
+    ]
+   ]
+  },
+  "2063062": {
+   "nv": [
+    [
+     "NR",
+     "Högkläpparna",
+     38.474,
+     ""
+    ],
+    [
+     "NR",
+     "Högkläpparna",
+     37.113,
+     ""
+    ]
+   ]
+  },
+  "2200007": {
+   "nv": [
+    [
+     "NR",
+     "Fälareds naturreservat",
+     16.955,
+     ""
+    ],
+    [
+     "NR",
+     "Fälareds naturreservat",
+     17.485,
+     ""
+    ]
+   ]
+  },
+  "2201511": "tillkommit",
+  "2201867": {
+   "nv": [
+    [
+     "NR",
+     "Storstenberget",
+     864.142,
+     ""
+    ],
+    [
+     "NR",
+     "Storstenberget",
+     864.155,
+     ""
+    ]
    ]
   }
  },
  "current": {
   "NR": [
    "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NR.zip",
-   "6eb90729a64d2185b25d4a1602cfffaf46c0a7c294f1e9efbcf13433db3071d1"
+   "12d1dfee0fc0d40fce3eca1457993e6e473459dbbfe210eeaa0a5b0285167638"
   ],
   "NVO": [
    "https://geodata.naturvardsverket.se/nedladdning/naturvardsregistret/NVO.zip",
-   "bc70986e9926361fd0eca0c7be7707d73e203bda45569fe5a376a6726f8a8326"
+   "3bdf74d811c404decf3a6d9bcec90a8680f7c112ed12acbaa5c1d0fc10b6ff19"
   ],
   "osm": "https://overpass-api.de/api/interpreter",
-  "osm_time": "2026-12-16T22:40:25Z",
-  "run": "49923117866",
-  "utc": "2026-12-16T22:40:10.724480+00:00",
+  "osm_time": "2026-12-17T05:44:00Z",
+  "run": "49985994836",
+  "utc": "2026-12-17T05:44:11.042574+00:00",
   "wd": "https://query.wikidata.org/sparql"
  },
  "previous": {
@@ -186,9 +880,9 @@
    "bc70986e9926361fd0eca0c7be7707d73e203bda45569fe5a376a6726f8a8326"
   ],
   "osm": "https://overpass-api.de/api/interpreter",
-  "osm_time": "2026-12-16T20:08:23Z",
-  "run": "49893048419",
-  "utc": "2026-12-16T20:08:43.096909+00:00",
+  "osm_time": "2026-12-16T22:40:25Z",
+  "run": "49923117866",
+  "utc": "2026-12-16T22:40:10.724480+00:00",
   "wd": "https://query.wikidata.org/sparql"
  }
 }
