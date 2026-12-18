@@ -59,6 +59,10 @@ def build(raw: bytes) -> dict:
             if rule not in RULES:
                 raise ValueError(f"Unknown rule {rule!r}; update the rule catalogue")
             category, description = RULES[rule]
+            if rule == "flera_QID" and row.get("wikidata_part_whole"):
+                description = ("Flera Wikidataobjekt matchar samma NVRID; en uttrycklig "
+                               "helhet–del-relation finns. Granska identifieraren, "
+                               "föreslå inte sammanslagning av helheten och delen.")
             counts[rule] += 1
             result.append({
                 "id": f"NVRID:{nvrid}:{rule}",

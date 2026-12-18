@@ -58,7 +58,29 @@ def registry(kind, meta):
         result[key]=[kind,x.get('NAMN'),x.get('AREA_HA'),str(x.get('BESL_DAT') or '')]
     return result
 
-def match(reg, wd, elements):
+def part_whole_query(reg, wd):
+    """Query only explicit relationships between QIDs sharing an in-scope NVRID."""
+    groups = defaultdict(set)
+    for row in wd:
+        nvrid = row["id"]["value"]
+        qid = row["q"]["value"].rsplit("/", 1)[-1]
+        if nvrid in reg and re.fullmatch(r"Q[1-9][0-9]*", qid):
+            groups[nvrid].add(qid)
+    pairs = sorted({(whole, part) for qids in groups.values()
+                    for whole in qids for part in qids if whole != part})
+    if not pairs:
+        return None
+    values = " ".join(f"(wd:{whole} wd:{part})" for whole, part in pairs)
+    return (
+        "SELECT DISTINCT ?whole ?part ?property WHERE {\n"
+        f" VALUES (?whole ?part) {{ {values} }}\n"
+        ' { ?whole wdt:P527 ?part . BIND("P527" AS ?property) }\n'
+        ' UNION { ?part wdt:P361 ?whole . BIND("P361" AS ?property) }\n'
+        "} "
+    )
+
+
+def match(reg, wd, elements, part_whole=()):
     by_id, by_q, tagged, linked, back, maps = [defaultdict(set) for _ in range(6)]
     for row in wd:
         v={k:x['value'].split('/')[-1] for k,x in row.items()}
@@ -68,6 +90,14 @@ def match(reg, wd, elements):
         for k,typ in [('w','way'),('r','relation')]:
             if k in v: back[q].add(typ+'/'+v[k])
         if 'map' in row: maps[q].add(row['map']['value'])
+    relationships = defaultdict(set)
+    for row in part_whole:
+        whole = row["whole"]["value"].rsplit("/", 1)[-1]
+        part = row["part"]["value"].rsplit("/", 1)[-1]
+        prop = row["property"]["value"]
+        if whole != part and prop in {"P527", "P361"}:
+            for nvrid in by_q[whole] & by_q[part]:
+                relationships[nvrid].add((whole, part, prop))
     tags={}
     for e in elements:
         path=e['type']+'/'+str(e['id'])
@@ -101,6 +131,11 @@ def match(reg, wd, elements):
                 issues.add('äldre_lst_revision')
         out[i]=dict(nv=info,wd={q:[sorted(back[q]),sorted(maps[q])] for q in sorted(qs)},
                     osm={p:tags[p] for p in sorted(candidates)},flags=sorted(issues))
+        if relationships[i]:
+            out[i]["wikidata_part_whole"] = [
+                {"whole": whole, "part": part, "property": prop}
+                for whole, part, prop in sorted(relationships[i])
+            ]
     return out
 
 def changes(old,new):
@@ -119,10 +154,16 @@ def main():
     if len(reg)<5000 or not nvo or reg.keys()&nvo.keys(): raise ValueError('Kontrollera NV-urval')
     reg.update(nvo)
     wd=json.loads(get(WD,query=QUERY,format='json'))['results']['bindings']
+    relation_query = part_whole_query(reg, wd)
+    part_whole = []
+    if relation_query is not None:
+        raw = get(WD, query=relation_query, format="json")
+        part_whole = json.loads(raw)["results"]["bindings"]
+        meta["wikidata_part_whole_sha256"] = sha256(raw).hexdigest()
     osm=json.loads(get(OSM,data=OVER))
     if osm.get('remark'): raise ValueError(osm['remark'])
     meta['osm_time']=osm['osm3s']['timestamp_osm_base']
-    rows=match(reg,wd,osm['elements'])
+    rows=match(reg,wd,osm['elements'],part_whole)
     counts=Counter(f for row in rows.values() for f in row['flags'])
     stats={'antal':len(rows),'med_P3613':len(rows)-counts['saknar_P3613'],'med_ref':len(rows)-counts['saknar_ref_NVRID']}
     if stats['med_P3613']<4500 or stats['med_ref']<2000: raise ValueError(stats)

@@ -13,3 +13,19 @@ Torsdagar 05.42 UTC. Urvalet bygger på unika NVRID med BESLSTATUS Gällande i p
 - P3896 är en länk. Den nationella kontrollen beräknar ingen geometrisk överlappning. [Piloten](https://github.com/salgo60/Naturreservat-Sverige/actions/workflows/naturdata.yml) inkluderar den senaste sparade jämförelsen för Nalavibergs ekäng med repots äldre NV-fil. Kontrollera observed_utc innan du tolkar skillnader.
 
 Källor: Naturvårdsverket, Wikidata och [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright). Källsystemen läses enbart.
+
+### Delat NVR-ID mellan helhet och del
+
+Om flera Wikidataobjekt matchar samma NVR-ID söker kontrollen efter
+uttryckliga direkta länkar `P527` (har del) och `P361` (del av) mellan
+de matchande objekten. Exempel: [Nackareservatet](https://www.wikidata.org/wiki/Q6957282)
+och [Nackareservatet i Nacka](https://www.wikidata.org/wiki/Q30199475)
+förekommer för `2005484`.
+
+Den stabila flaggan `flera_QID` behålls. Vid träff sparar `latest.json`
+riktade länkar med `whole`, `part` och `property` under `wikidata_part_whole`;
+`findings.json` visar granskningsrådet och pekar på samma rad via
+`evidence_pointer`. Granska vilket objekt ID:t avser; slå inte ihop helheten
+och delen. Finns fler kandidater behöver övriga par fortfarande granskas.
+En saknad relation bevisar inte att objekten är dubbletter. Kontrollens
+grundurval av P3613-värden på bästa rang ändras inte.

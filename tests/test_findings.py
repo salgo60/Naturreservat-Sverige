@@ -2,6 +2,7 @@ import hashlib
 import json
 import unittest
 
+from national.check import match, part_whole_query
 from national.findings import RULES, build
 
 
@@ -79,6 +80,63 @@ class FindingsTests(unittest.TestCase):
         data = build(raw(sample([])))
         self.assertEqual(data["findings"], [])
         self.assertIn("verified_resolution", data["not_checked"])
+
+
+def binding(**values):
+    return {key: {"value": value} for key, value in values.items()}
+
+
+def item(qid):
+    return "http://www.wikidata.org/entity/" + qid
+
+
+class PartWholeTests(unittest.TestCase):
+    def setUp(self):
+        self.nvrid = "2005484"
+        self.reg = {self.nvrid: ["NR", "Nackareservatet i Nacka", 0, ""]}
+        self.whole, self.part = "Q6957282", "Q30199475"
+        self.wd = [binding(id=self.nvrid, q=item(q)) for q in (self.whole, self.part)]
+
+    def finding(self, relations):
+        rows = match(self.reg, self.wd, [], relations)
+        snapshot = {
+            "meta": {"utc": "2026-12-17T05:44:11+00:00", "run": "123"},
+            "rows": rows,
+            "stats": {"antal": 1, "med_P3613": 1, "med_ref": 0},
+        }
+        findings = build(json.dumps(snapshot).encode())["findings"]
+        return rows[self.nvrid], next(f for f in findings if f["rule_id"] == "flera_QID")
+
+    def test_explicit_relationship_keeps_identity_and_evidence(self):
+        for prop in ("P527", "P361"):
+            with self.subTest(property=prop):
+                relation = binding(whole=item(self.whole), part=item(self.part), property=prop)
+                row, finding = self.finding([relation, relation])
+                self.assertEqual(row["wikidata_part_whole"], [
+                    {"whole": self.whole, "part": self.part, "property": prop},
+                ])
+                self.assertEqual(finding["id"], "NVRID:2005484:flera_QID")
+                self.assertEqual(finding["status"], "observed")
+                self.assertIn("Granska identifieraren", finding["description_sv"])
+                self.assertIn("föreslå inte sammanslagning", finding["description_sv"])
+                self.assertEqual(len(finding["source_links"]["wikidata"]), 2)
+
+    def test_unrelated_or_cross_nvrid_keeps_generic_flag(self):
+        self.wd.append(binding(id="2005488", q=item("Q30177527")))
+        unrelated = binding(whole=item(self.whole), part=item("Q30177527"), property="P527")
+        row, finding = self.finding([unrelated])
+        self.assertNotIn("wikidata_part_whole", row)
+        self.assertNotIn("helhet–del", finding["description_sv"])
+
+    def test_query_is_bounded_to_duplicate_candidates_in_scope(self):
+        extra = binding(id="2005488", q=item("Q30177527"))
+        query = part_whole_query(self.reg, self.wd + [extra])
+        self.assertIn(f"(wd:{self.whole} wd:{self.part})", query)
+        self.assertIn(f"(wd:{self.part} wd:{self.whole})", query)
+        self.assertNotIn("Q30177527", query)
+        self.assertIn("?whole wdt:P527 ?part", query)
+        self.assertIn("?part wdt:P361 ?whole", query)
+        self.assertIsNone(part_whole_query(self.reg, self.wd[:1]))
 
 
 if __name__ == "__main__":
