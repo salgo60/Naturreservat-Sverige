@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "reports": [
+    {
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T12:29:17Z",
+      "period": "18–19 december 2026, inklusive förmiddagens nya ärenden",
+      "title": "100 % NVRID-täckning i Wikidata – nu behöver vi säkra identitet och kvalitet",
+      "summary": "Nattskiftet gav 50 fler exakta OSM-träffar och alla 6 040 gällande naturreservat har minst ett icke-avskrivet P3613-påstående. Förmiddagens Harg-fall visar varför täckning inte räcker: en identifierare måste identifiera rätt objekt och en avvikelse måste kunna hanteras vid källan.",
+      "metrics": [
+        {
+          "label": "Gällande naturreservat",
+          "value": 6040,
+          "total": 6040,
+          "previous": 6040,
+          "observed_at": "2026-12-19T04:40:59Z",
+          "method": "Naturvårdsregistrets gällande NR-urval",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        },
+        {
+          "label": "Wikidata · P3613",
+          "value": 6040,
+          "total": 6040,
+          "previous": 6037,
+          "observed_at": "2026-12-19T04:36:38Z",
+          "method": "Minst ett icke-avskrivet påstående; inte garanti för unik QID eller rätt geometri.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        },
+        {
+          "label": "OSM · ref:NVRID",
+          "value": 4487,
+          "total": 6040,
+          "previous": 4437,
+          "observed_at": "2026-12-19T04:36:19Z",
+          "method": "Exakt ID-träff, Geofabrik + planetreplikering; 1 553 utan exakt träff.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        },
+        {
+          "label": "Ändrade poster i GitHub-katalogen",
+          "value": 117,
+          "total": null,
+          "previous": null,
+          "observed_at": "2026-12-19T04:37:19Z",
+          "method": "Katalogens NR+NVO-urval; 117 ändrade poster sedan föregående körning.",
+          "source": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/50444228302"
+        }
+      ],
+      "done": [
+        {
+          "text": "Uppdaterade auditwebben till version 307 med OSM- och Wikidata-underlag, karta och reservatssidor.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/karta/"
+        },
+        {
+          "text": "Verifierade de tre nya Wikidata-kopplingarna: Jalgga, Lulep Tjievtjenåjvve och Pålsjömossen. Alla har också exakt OSM-identifierare.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        },
+        {
+          "text": "Publicerade naturdatakatalogen. Mängden 4 487 exakta OSM-ID för NR är identisk i katalogen och auditens underlag vid samma OSM-tidpunkt.",
+          "url": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/"
+        }
+      ],
+      "focus": [
+        {
+          "title": "En identifierare, tydlig objektnivå och livscykel",
+          "why": "Fagerön visar att NVRID kan förekomma på flera registerposter med olika beslutsstatus. Det kan vara legitimt – men relationen mellan objekt, beslut och version måste vara explicit.",
+          "next": "Föreslå ett reproducerbart API-kontraktstest: samma objekt-ID, separat besluts-/versionsidentitet, maskinläsbar aktuell status och källhänvisning.",
+          "issues": [
+            156,
+            155,
+            148
+          ],
+          "owner": "Naturvårdsverket · Geodatarådet (föreslagna mottagare)"
+        },
+        {
+          "title": "Felrapportera vid källan – Harg som pilot",
+          "why": "En länk med NVRID 2002544 uppgavs visa Edskärret (2002539). Korrekt HTTP-svar bevisar inte korrekt objekt.",
+          "next": "Föreslå ett sammanhållet pilotflöde: kontrollera att kartan returnerar rätt NVRID, gör felet rapporterbart från sidan, tilldela beständigt helpdesk-ID, ansvarig och maskinläsbar status. Testa rättning från källan till konsument.",
+          "issues": [
+            157,
+            159,
+            141
+          ],
+          "owner": "Länsstyrelsen Uppsala · Naturvårdsverket · Geodatarådet (föreslagna mottagare)"
+        },
+        {
+          "title": "Tombstones och proveniens istället för silent fallback",
+          "why": "Bratt-Gallaberget illustrerar att en webbadress kan svara 200 utan att presentera det efterfrågade objektet.",
+          "next": "Enas om testbara krav för borttaget, upphävt, ersatt och tillfälligt otillgängligt objekt; länka beslut, tidsstämplar och eventuellt ersättande ID.",
+          "issues": [
+            147,
+            148,
+            150,
+            151
+          ],
+          "owner": "Naturvårdsverket · Geodatarådet (föreslagna mottagare)"
+        },
+        {
+          "title": "Fortsätt OSM-granskningen utan att förväxla träff med kvalitet",
+          "why": "1 553 reservat saknar exakt ref:NVRID; en del kan redan ha geometri eller annan tagg.",
+          "next": "Prioritera kandidatmatchningar som kan verifieras mot myndighetsgräns, namn och beslut. Acceptera dokumenterade modelleringsavvikelser separat.",
+          "issues": [
+            137,
+            142
+          ],
+          "owner": "Auditprojektet · OSM/Wikidata-gemenskapen"
+        }
+      ],
+      "issues": [
+        {
+          "number": 159,
+          "title": "Design pattern – Enkelt att felrapportera vid källan: Hargs tallpark och Reservatskartan",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/159",
+          "state": "open",
+          "created_at": "2026-12-19T12:17:03Z",
+          "labels": [
+            "enhancement",
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Designmönster: felrapport nära källan, unikt helpdesk-ID och synlig uppföljning.",
+          "proposal": "Prioritera en liten pilot tillsammans med berörda förvaltare."
+        },
+        {
+          "number": 158,
+          "title": "Vad ska naturreservatet Harg (NVRID 2002544) heta på Wikipedia? – fråga till Yger",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/158",
+          "state": "open",
+          "created_at": "2026-12-19T11:52:17Z",
+          "labels": [
+            "question",
+            "Wikidata"
+          ],
+          "summary": "Harg kontra Hargs tallpark: registernamn, historiska namn och Wikipedias namngivning behöver skiljas åt.",
+          "proposal": "Granska namnkällor, men behandla namnfrågan separat från objektets identitet."
+        },
+        {
+          "number": 157,
+          "title": "FAIR F1/F3 – Länsstyrelsernas naturreservatssidor saknar explicit maskinläsbar referens till NVRID",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/157",
+          "state": "open",
+          "created_at": "2026-12-19T11:34:00Z",
+          "labels": [
+            "enhancement",
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Harg-fallet illustrerar behovet av explicit maskinläsbar NVRID-referens samt validering att kartan visar rätt objekt.",
+          "proposal": "Ta fram ett automatiserbart FAIR F1/F3-test för länsstyrelsens besökssidor."
+        },
+        {
+          "number": 156,
+          "title": "Bug Skyddad natur – Datamodellering: NVRID identifierar inte längre en entydig registerpost",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/156",
+          "state": "open",
+          "created_at": "2026-12-19T01:08:42Z",
+          "labels": [
+            "Naturvårdsverket"
+          ],
+          "summary": "Fagerön: samma NVRID förekommer i flera registerposter med olika beslutsstatus.",
+          "proposal": "Dokumentera vilka identifierare som avser området, beslutet och versionen; verifiera API-kontraktet."
+        },
+        {
+          "number": 155,
+          "title": "Beslut Gårdskärskustens naturreservat överklagat NVRID 2052262 visas som text på websida",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/155",
+          "state": "open",
+          "created_at": "2026-12-18T18:42:08Z",
+          "labels": [],
+          "summary": "Överklagande behöver förklarande status och hänvisning till underliggande beslut.",
+          "proposal": "Knyt ihop med #156 som livscykeltest."
+        },
+        {
+          "number": 151,
+          "title": "Antipattern: Silent fallback till huvudsidan när ett NVRID inte kan visas",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/151",
+          "state": "open",
+          "created_at": "2026-12-18T13:55:10Z",
+          "labels": [
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Silent fallback: efterfrågat ID visas inte, trots HTTP 200.",
+          "proposal": "Testa semantisk giltighet utöver HTTP-status."
+        },
+        {
+          "number": 150,
+          "title": "Antipattern: HTTP 200 OK för försvunna naturreservat – Soft 404 istället för Tombstones",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/150",
+          "state": "open",
+          "created_at": "2026-12-18T13:17:09Z",
+          "labels": [
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Soft 404 i Skyddad natur i stället för en tydlig tombstone.",
+          "proposal": "Föreslå ett standardiserat maskinläsbart svar."
+        },
+        {
+          "number": 148,
+          "title": "Standardiserad, maskinläsbar proveniens för geodata – Bratt-Gallaberget som testfall",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/148",
+          "state": "open",
+          "created_at": "2026-12-18T12:09:23Z",
+          "labels": [
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Standard för proveniens och versionshistorik.",
+          "proposal": "Gör W3C PROV till en praktisk granskningsprofil."
+        },
+        {
+          "number": 147,
+          "title": "Bratt-Gallaberget i Bodens nvrid 2057761 drogs tillbaka nu ingen versionshistorik",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/147",
+          "state": "open",
+          "created_at": "2026-12-18T10:06:18Z",
+          "labels": [
+            "Länkröta föreskrifter",
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Fallstudien Bratt-Gallaberget: vad hände med objektet och när?",
+          "proposal": "Behåll ett verifierbart historiskt spår."
+        }
+      ],
+      "blockers": [
+        {
+          "text": "En kompletterande Wikidatafråga svarade HTTP 429; äldre observationer bevarades där. Nationell ID-statistik påverkades inte.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        },
+        {
+          "text": "Tre NVRID matchas annorlunda i GitHub-katalogens bästa-rang-fråga än i auditens alla icke-avskrivna P3613. Jämför samma scope och metod innan slutsatser dras.",
+          "url": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/"
+        },
+        {
+          "text": "Grundorsaken till den rapporterade felvisningen i Reservatskartan är inte fastställd. Ingen myndighetsägares åtagande är bekräftat.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/159"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Mätfil med proveniens",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        },
+        {
+          "label": "GitHub-ärenden (Geodatarådet)",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues?q=is%3Aissue+label%3AGeodatar%C3%A5det"
+        },
+        {
+          "label": "Naturdata",
+          "url": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/"
+        },
+        {
+          "label": "GitHub Actions – körning",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/50444228302"
+        }
+      ]
+    }
+  ]
+}
