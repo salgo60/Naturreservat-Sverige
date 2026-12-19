@@ -3,7 +3,7 @@
   "reports": [
     {
       "date": "2026-12-19",
-      "published_at": "2026-12-19T14:17:49.245Z",
+      "published_at": "2026-12-19T14:19:54.256Z",
       "period": "18–19 december 2026, inklusive Magnus eftermiddagsuppdatering",
       "title": "100 % NVRID-täckning i Wikidata – nu behöver vi säkra identitet och kvalitet",
       "summary": "Nattskiftet gav 50 fler exakta OSM-träffar och alla 6 040 gällande naturreservat har minst ett icke-avskrivet P3613-påstående. Förmiddagens Harg-fall visar varför täckning inte räcker: en identifierare måste identifiera rätt objekt och en avvikelse måste kunna hanteras vid källan.",
@@ -61,6 +61,10 @@
         {
           "text": "Dagens Daily Scrum har en egen möteslogg på GitHub (#161). Sakfrågorna följs i sina egna ärenden.",
           "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/161"
+        },
+        {
+          "text": "Testade bildförslag för Angarnssjöängen: 57 filer hade koordinater inom Commons-ytan i sökurvalet, 12 visades med källänk, upphovsperson och licens. Träffarna är inte motivgranskade.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/bildforslag/?lang=sv&nvrid=2001155"
         }
       ],
       "focus": [
@@ -102,7 +106,7 @@
         {
           "title": "Bildförslag från Wikimedia Commons",
           "why": "Många reservat saknar en länkad Commons-kategori. En bild kan finnas ändå, men koordinaten visar inte säkert vad den föreställer.",
-          "next": "Matcha geotaggade filer mot den faktiska polygonen från Commons Data, visa varför filen föreslås och låt människor granska kandidaten innan något kategoriseras.",
+          "next": "Granska urvalet för Angarnssjöängen och välj vilka filer som faktiskt skildrar reservatet eller dess natur. Testa också ett reservat utan länkad Commons-yta och jämför mot Naturvårdsverkets gällande yta.",
           "issues": [
             161
           ],
