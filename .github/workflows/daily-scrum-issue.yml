@@ -77,7 +77,7 @@ jobs:
           page = 1
           while True:
               batch = api("/issues?" + urllib.parse.urlencode({
-                  "state": "all", "labels": label, "per_page": 100, "page": page}))
+                  "state": "all", "per_page": 100, "page": page}))
               hits.extend(i for i in batch if i["title"] == title and "pull_request" not in i)
               if len(batch) < 100:
                   break
@@ -86,6 +86,8 @@ jobs:
               raise SystemExit("Flera mötesärenden för samma datum; ändrar inget.")
           if hits:
               issue = hits[0]
+              if not any(item["name"] == label for item in issue.get("labels", [])):
+                  api("/issues/" + str(issue["number"]) + "/labels", "POST", {"labels": [label]})
               if op == "close" and issue["state"] == "open":
                   issue = api("/issues/" + str(issue["number"]), "PATCH",
                               {"state": "closed", "state_reason": "completed"})
