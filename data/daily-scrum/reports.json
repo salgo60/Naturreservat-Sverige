@@ -3,8 +3,8 @@
   "reports": [
     {
       "date": "2026-12-19",
-      "published_at": "2026-12-19T12:29:17Z",
-      "period": "18–19 december 2026, inklusive förmiddagens nya ärenden",
+      "published_at": "2026-12-19T14:14:28.072Z",
+      "period": "18–19 december 2026, inklusive Magnus eftermiddagsuppdatering",
       "title": "100 % NVRID-täckning i Wikidata – nu behöver vi säkra identitet och kvalitet",
       "summary": "Nattskiftet gav 50 fler exakta OSM-träffar och alla 6 040 gällande naturreservat har minst ett icke-avskrivet P3613-påstående. Förmiddagens Harg-fall visar varför täckning inte räcker: en identifierare måste identifiera rätt objekt och en avvikelse måste kunna hanteras vid källan.",
       "metrics": [
@@ -57,6 +57,62 @@
         {
           "text": "Publicerade naturdatakatalogen. Mängden 4 487 exakta OSM-ID för NR är identisk i katalogen och auditens underlag vid samma OSM-tidpunkt.",
           "url": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/"
+        },
+        {
+          "text": "Magnus fortsätter verifiera och lägga in NVRID-kopplingar i OpenStreetMap.",
+          "url": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/"
+        },
+        {
+          "text": "Magnus · Harg: Länsstyrelsens besökssida behöver en maskinläsbar koppling till rätt NVRID (FAIR F1/F3).",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/157"
+        },
+        {
+          "text": "Magnus · Harg: namnfrågan på Wikipedia är separat från frågan om rätt objekt.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/158"
+        },
+        {
+          "text": "Magnus · Samma NVRID kan förekomma på flera poster. Konsumenten behöver kunna skilja område, beslut och version.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/156"
+        },
+        {
+          "text": "Magnus · Gårdskärskusten: ”Överklagat” som text räcker inte för att hitta underliggande beslut.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/155"
+        },
+        {
+          "text": "Magnus · Gråtanberget: utvidgningen verkar återspeglas i OSM och Wikidata; återstår att kontrollera mot beslutets geometri.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/153"
+        },
+        {
+          "text": "Magnus · Bratt-Gallaberget: vad hände med reservatet och var finns historiken?",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/147"
+        },
+        {
+          "text": "Magnus · Silent fallback: Skyddad Natur visar huvudsidan i stället för det efterfrågade objektet.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/151"
+        },
+        {
+          "text": "Magnus · HTTP 200 bevisar inte att rätt naturreservat visas.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/150"
+        },
+        {
+          "text": "Magnus · Föreslår maskinläsbara, språkoberoende felkoder och spårbar ärendestatus.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/141"
+        },
+        {
+          "text": "Magnus · Föreslår femstjärniga länkade data för att koppla ihop källor, beslut och objekt.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/149"
+        },
+        {
+          "text": "Magnus · Gör det lätt att felrapportera där felet syns, med beständigt helpdesk-ID.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/159"
+        },
+        {
+          "text": "Magnus · Planerar att prova ChatGPT i GitHub-repot.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/160"
+        },
+        {
+          "text": "Dagens Daily Scrum har en egen möteslogg på GitHub (#161). Sakfrågorna följs i sina egna ärenden.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/161"
         }
       ],
       "focus": [
@@ -66,8 +122,7 @@
           "next": "Föreslå ett reproducerbart API-kontraktstest: samma objekt-ID, separat besluts-/versionsidentitet, maskinläsbar aktuell status och källhänvisning.",
           "issues": [
             156,
-            155,
-            148
+            155
           ],
           "owner": "Naturvårdsverket · Geodatarådet (föreslagna mottagare)"
         },
@@ -77,6 +132,7 @@
           "next": "Föreslå ett sammanhållet pilotflöde: kontrollera att kartan returnerar rätt NVRID, gör felet rapporterbart från sidan, tilldela beständigt helpdesk-ID, ansvarig och maskinläsbar status. Testa rättning från källan till konsument.",
           "issues": [
             157,
+            158,
             159,
             141
           ],
@@ -88,21 +144,21 @@
           "next": "Enas om testbara krav för borttaget, upphävt, ersatt och tillfälligt otillgängligt objekt; länka beslut, tidsstämplar och eventuellt ersättande ID.",
           "issues": [
             147,
-            148,
+            151,
             150,
-            151
+            141,
+            149
           ],
           "owner": "Naturvårdsverket · Geodatarådet (föreslagna mottagare)"
         },
         {
-          "title": "Fortsätt OSM-granskningen utan att förväxla träff med kvalitet",
-          "why": "1 553 reservat saknar exakt ref:NVRID; en del kan redan ha geometri eller annan tagg.",
-          "next": "Prioritera kandidatmatchningar som kan verifieras mot myndighetsgräns, namn och beslut. Acceptera dokumenterade modelleringsavvikelser separat.",
+          "title": "Bildförslag från Wikimedia Commons",
+          "why": "Många reservat saknar en länkad Commons-kategori. En bild kan finnas ändå, men koordinaten visar inte säkert vad den föreställer.",
+          "next": "Matcha geotaggade filer mot den faktiska polygonen från Commons Data, visa varför filen föreslås och låt människor granska kandidaten innan något kategoriseras.",
           "issues": [
-            137,
-            142
+            161
           ],
-          "owner": "Auditprojektet · OSM/Wikidata-gemenskapen"
+          "owner": "Auditprojektet · Wikimedia Commons-gemenskapen"
         }
       ],
       "issues": [
@@ -221,6 +277,52 @@
           ],
           "summary": "Fallstudien Bratt-Gallaberget: vad hände med objektet och när?",
           "proposal": "Behåll ett verifierbart historiskt spår."
+        },
+        {
+          "number": 153,
+          "title": "Utvidgning Gråtanberget NVR-id:\t2001685",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/153",
+          "state": "open",
+          "created_at": "2026-12-18T16:03:10Z",
+          "labels": [],
+          "summary": "Magnus · Gråtanberget: utvidgningen verkar återspeglas i OSM och Wikidata; återstår att kontrollera mot beslutets geometri.",
+          "proposal": "Se sakärendet för underlag och nästa steg."
+        },
+        {
+          "number": 141,
+          "title": "Standardiserade språkoberoende felkoder och ärendestatus – undvik Maintenance Hell i geodataekosystemet",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/141",
+          "state": "open",
+          "created_at": "2026-12-17T11:53:22Z",
+          "labels": [
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Magnus · Föreslår maskinläsbara, språkoberoende felkoder och spårbar ärendestatus.",
+          "proposal": "Se sakärendet för underlag och nästa steg."
+        },
+        {
+          "number": 149,
+          "title": "Från öppna filer till femstjärniga länkade data för skyddad natur",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/149",
+          "state": "open",
+          "created_at": "2026-12-18T12:12:59Z",
+          "labels": [
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Magnus · Föreslår femstjärniga länkade data för att koppla ihop källor, beslut och objekt.",
+          "proposal": "Se sakärendet för underlag och nästa steg."
+        },
+        {
+          "number": 160,
+          "title": "POC: Aktivera @chatgpt direkt i GitHub – AI som deltagare i Naturreservat-Sverige",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/160",
+          "state": "open",
+          "created_at": "2026-12-19T14:04:57Z",
+          "labels": [],
+          "summary": "Magnus · Planerar att prova ChatGPT i GitHub-repot.",
+          "proposal": "Se sakärendet för underlag och nästa steg."
         }
       ],
       "blockers": [
@@ -253,6 +355,14 @@
         {
           "label": "GitHub Actions – körning",
           "url": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/50444228302"
+        },
+        {
+          "label": "DataCite · Tombstone Pages",
+          "url": "https://support.datacite.org/docs/tombstone-pages"
+        },
+        {
+          "label": "Möteslogg · GitHub #161",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/161"
         }
       ]
     }
