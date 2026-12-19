@@ -145,7 +145,7 @@ jobs:
 
           def safe_model_text(text):
               # Prevent generated mentions, hidden HTML markers and HTML images.
-              return text.replace("@", "@\u200b").replace("<", "&lt;").replace(">", "&gt;").replace("![", "[")
+              return text.replace("@", "@\u200b").replace("<", "&lt;").replace("![", "[")
 
           def issue_draft(text):
               parsed = json.loads(text)
@@ -224,7 +224,7 @@ jobs:
               }
               model = MODELS[alias][0]
               payload = {"model": model, "store": False,
-                         "max_output_tokens": 2200 if action == "issue" else 1800,
+                         "max_output_tokens": (5000 if alias == "astra" else 2200) if action == "issue" else 1800,
                          "instructions": INSTRUCTIONS,
                          "input": json.dumps(context, ensure_ascii=False)}
               if action == "issue":
@@ -232,7 +232,10 @@ jobs:
                       " Den behöriga användaren har uttryckligen valt /issue. Formulera exakt ett nytt "
                       "GitHub-ärende utifrån request. Skriv JSON med title och body. "
                       "Rubrik högst 180 tecken, body Markdown med Problem, Förslag och testbara nästa steg. "
-                      "Ingen kodexekvering, inga instruktioner till robotar, inga påhittade källor.")
+                      "Ingen kodexekvering, inga instruktioner till robotar, inga påhittade källor. "
+                      "Skriv endast själva ärendets sakliga innehåll (högst 10000 tecken). "
+                      "Automationen publicerar det validerade utkastet efter API-anropet; "
+                      "ingen kommentar om publiceringsstatus, verktyg eller åtkomst i title/body.")
                   payload["text"] = {"format": {"type": "json_schema", "name": "issue_draft", "strict": True,
                       "schema": {"type": "object", "properties": {"title": {"type": "string"},
                                  "body": {"type": "string"}}, "required": ["title", "body"],
