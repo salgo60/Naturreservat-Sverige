@@ -1,0 +1,104 @@
+name: Daily Scrum · möteslogg
+on:
+  push:
+    branches: [main]
+    paths: [data/daily-scrum/reports.json]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Rapportdatum YYYY-MM-DD (tomt = senaste, krävs vid stängning)"
+        type: string
+      operation:
+        description: "Välj stäng endast när mötet har avslutats"
+        type: choice
+        options: [sync, close]
+        default: sync
+
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: daily-scrum-issue-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Hitta eller skapa mötesärendet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCRUM_DATE: ${{ inputs.date }}
+          SCRUM_OP: ${{ inputs.operation || 'sync' }}
+        run: |
+          python3 - <<'PY'
+          import base64, datetime, json, os, re, urllib.parse, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          base = "https://api.github.com/repos/" + repo
+          label = "Daily Scrum"
+          op = os.environ["SCRUM_OP"]
+          requested = os.environ.get("SCRUM_DATE", "").strip()
+          assert op in {"sync", "close"}
+          if requested:
+              datetime.date.fromisoformat(requested)
+              assert re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", requested)
+          if op == "close" and not requested:
+              raise SystemExit("Ange exakt datum innan ett avslutat möte stängs.")
+
+          def api(path, method="GET", data=None):
+              req = urllib.request.Request(
+                  base + path, method=method,
+                  data=json.dumps(data).encode() if data is not None else None,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json",
+                           "X-GitHub-Api-Version": "2022-11-28",
+                           "User-Agent": "Naturreservat-Sverige daily-scrum"},
+              )
+              with urllib.request.urlopen(req, timeout=15) as result:
+                  return json.load(result)
+
+          content = api("/contents/data/daily-scrum/reports.json?ref=main")
+          report_file = json.loads(base64.b64decode(content["content"]))
+          rows = report_file["reports"]
+          if not rows:
+              raise SystemExit("Ingen rapport publicerad; skapar inget mötesärende.")
+          date = requested or max(row["date"] for row in rows)
+          datetime.date.fromisoformat(date)
+          if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date):
+              raise SystemExit("Ogiltigt rapportdatum.")
+          day = next((row for row in rows if row["date"] == date), None)
+          if not day:
+              raise SystemExit("Inget publicerat Daily Scrum för valt datum.")
+          title = "Daily Scrum med AI – " + date
+          # Repository listing (not the lagging search index), all states.
+          hits = []
+          page = 1
+          while True:
+              batch = api("/issues?" + urllib.parse.urlencode({
+                  "state": "all", "labels": label, "per_page": 100, "page": page}))
+              hits.extend(i for i in batch if i["title"] == title and "pull_request" not in i)
+              if len(batch) < 100:
+                  break
+              page += 1
+          if len(hits) > 1:
+              raise SystemExit("Flera mötesärenden för samma datum; ändrar inget.")
+          if hits:
+              issue = hits[0]
+              if op == "close" and issue["state"] == "open":
+                  issue = api("/issues/" + str(issue["number"]), "PATCH",
+                              {"state": "closed", "state_reason": "completed"})
+          elif op == "close":
+              raise SystemExit("Inget mötesärende att stänga; skapar inget.")
+          else:
+              site = "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site"
+              links = sorted({i["number"] for i in day.get("issues", [])
+                              if type(i.get("number")) is int and i["number"] > 0})
+              body = "[Publicerad Daily Scrum](" + site + "/daily-scrum/?lang=sv&date=" + date + ")"
+              if links:
+                  body += "\n\nSakärenden: " + ", ".join("#" + str(n) for n in links)
+              body += "\n\nDetta är mötesloggen. Stäng den när mötet är avslutat; sakärendena följs separat."
+              issue = api("/issues", "POST", {"title": title, "body": body, "labels": [label]})
+          print(issue["html_url"], issue["state"])
+          PY
