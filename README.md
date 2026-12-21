@@ -9,6 +9,9 @@
 
 <img width="1000" alt="Scrum of Scrums – två AI-stödda team som samarbetar kring naturreservatsdata" src="https://github.com/user-attachments/assets/387a5dff-cf58-4f40-a9e2-dc3290aa6286" />
 
+<img width="1734" height="907" alt="image" src="https://github.com/user-attachments/assets/a7b43c07-9031-4bd1-b762-3a54d6eba78d" />
+
+
 *Illustration och arbetsmodell: [#170 – Skalbar geodatainfrastruktur med människor och AI](https://github.com/salgo60/Naturreservat-Sverige/issues/170).*
 
 ## Varför gör vi detta?
