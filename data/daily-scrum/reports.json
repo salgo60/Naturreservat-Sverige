@@ -2,6 +2,260 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T13:20:45Z",
+      "period": "20–21 december 2026 · Magnus och båda teamen",
+      "title": "Kommun för kommun – OSM-täckning ökar, fokus på säkra geometrier",
+      "summary": "Magnus uppdaterar OpenStreetMap och förbättrar Tampermonkey-script. Dagens Taginfo-kontroll visar 4 526 exakta NVRID-träffar av 6 040 gällande naturreservat, 135 fler än föregående jämförbara mätning. Tre sakfrågor behöver manuell kontroll; relation 11565000 och Höljerudsforsarna hör ihop i OSM-note 5686262. Team 1 har förnyat README och Team 2 har publicerat Data Dictionary-mönstret. Nästa steg är kommunvis granskning av alla 290 kommuner.",
+      "meeting_issue": "https://github.com/salgo60/Naturreservat-Sverige/issues/177",
+      "metrics": [
+        {
+          "label": "Gällande naturreservat",
+          "value": 6040,
+          "total": 6040,
+          "previous": 6040,
+          "observed_at": "2026-12-21T09:34:05.462757Z",
+          "method": "Naturvårdsregistrets gällande NR-urval",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "label": "OSM · exakta ref:NVRID (Taginfo)",
+          "value": 4526,
+          "total": 6040,
+          "previous": 4391,
+          "observed_at": "2026-12-20T00:59:41Z",
+          "method": "Exakta Taginfo-värden mot samma register; kontrollerat 21/12. Jämför inte med Geofabrik-kartans annat källtidsläge.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "label": "Wikidata · P3613 (19 dec, äldre)",
+          "value": 6040,
+          "total": 6040,
+          "previous": null,
+          "observed_at": "2026-12-19T04:36:38Z",
+          "method": "Senast verifierade rikstäckande mätning 19/12; dagens fråga fick timeout. Inte garanti för unik QID eller rätt geometri.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        }
+      ],
+      "done": [
+        {
+          "text": "Team 1 – GitHub: README uppdaterad och verifierad med Team 1, Team 2, arbetsflöde, kommandon och leveransplatser.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/commit/af391f219ebeb6408d7619f780ad3e632b79d0c5"
+        },
+        {
+          "text": "Team 1 – GitHub: nytt sakärende #178 för OSM-note 5686262 och Höljerudsforsarna, med länkar till berörda relationer och testbara nästa steg.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/178"
+        },
+        {
+          "text": "Team 2 – auditwebben: Data Dictionary med SSOT, metodbeskrivning och spårbart dataansvar publicerad som arkitekturmönster och nyhet.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/arkitektur/?lang=sv"
+        },
+        {
+          "text": "Team 2 – morgonmätningen bekräftar 6 040 gällande NR och 4 526 exakta NVRID-träffar i Taginfo. OSM-kartans färskhet är inte verifierad i denna körning.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "text": "Dagens Daily Scrum har en möteslogg på GitHub (#177).",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/177"
+        }
+      ],
+      "magnus": [
+        {
+          "text": "Uppdaterar OpenStreetMap så fort jag kan."
+        },
+        {
+          "text": "Har förbättrat Tampermonkey-script för kvalitetssäkring."
+        },
+        {
+          "text": "Våckelberget: kräver handpåläggning; tidigare arbete behandlas i #174.",
+          "url": "https://www.openstreetmap.org/relation/19059928"
+        },
+        {
+          "text": "Sanders gammelskog (NVRID 2042506): misstänkt felaktig geometri; jämför mot gällande reservatsyta.",
+          "url": "https://skyddadnatur.naturvardsverket.se/sknat/?nvrid=2042506"
+        },
+        {
+          "text": "Höljerudsforsarna (NVRID 2000555): relation 11565000 behöver jämföras mot Skyddad Natur. OSM-note 5686262 är öppen.",
+          "url": "https://www.openstreetmap.org/note/5686262"
+        },
+        {
+          "text": "Höljerudsforsarna: enligt Magnus ingår way 842784772 även som outer i skogsrelation 5947007. Kontrollera därför båda relationerna och way 66000298 före ändring.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/178"
+        },
+        {
+          "text": "Nästa steg: systematisk genomgång av alla 290 kommuner via Wikipedias naturreservatskategorier."
+        }
+      ],
+      "focus": [
+        {
+          "title": "Säkra OSM-geometrier före ändring",
+          "why": "Våckelberget, Sanders gammelskog och Höljerudsforsarna illustrerar behovet av manuell kontroll av gränser och medlemskap. Delade vägar är inte i sig fel.",
+          "next": "Samla NVRID, QID, OSM-ID, aktuell geometri, beslut och berörda relationer. Verifiera och dokumentera skillnaden före ändring och återverifiera efteråt.",
+          "issues": [
+            174,
+            178
+          ],
+          "owner": "Magnus · Team 1 – föreslaget"
+        },
+        {
+          "title": "Kommun-för-kommun: 290 kommuner",
+          "why": "Wikipedia-kategorier ger ett praktiskt ingångsurval men är inte bevis för fullständig reservatstäckning.",
+          "next": "Föreslå en kommunvis uppföljning med status ej påbörjad/pågår/granskad, granskningsdatum, antal kontrollerade objekt, avvikelser och länkar; jämför mot gällande NVRID-urval.",
+          "issues": [
+            177
+          ],
+          "owner": "Magnus · Team 2 – föreslaget"
+        },
+        {
+          "title": "Dataansvar, SSOT och förändringsskäl",
+          "why": "Vid rättning av identifierare eller geometri behöver konsumenten kunna skilja ett gammalt korrekt värde från ett felaktigt och hitta ansvarig för uppgiften.",
+          "next": "Använd Våckelberget och Bratt-Gallaberget som testfall för maskinläsbara statusar, värdeproveniens, datakontrakt och tydlig ansvarig funktion.",
+          "issues": [
+            174,
+            175
+          ],
+          "owner": "Team 1 · Team 2 · Geodatarådet (föreslagna mottagare)"
+        },
+        {
+          "title": "Spårbar felrapportering mellan plattformar",
+          "why": "OSM-note 5686262 och GitHub #178 är ett konkret exempel på hur observation och följdfel behöver knytas ihop.",
+          "next": "Bevara länken mellan note, NVRID, OSM-relation, sakärende och eventuell changeset. Stäng inte noten innan felet faktiskt avhjälpts.",
+          "issues": [
+            172,
+            178
+          ],
+          "owner": "Magnus · Team 1 – föreslaget"
+        }
+      ],
+      "issues": [
+        {
+          "number": 178,
+          "title": "Höljerudsforsarna (NVRID 2000555) – kontrollera OSM-geometri och delad yttergräns",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/178",
+          "state": "open",
+          "created_at": "2026-12-21T13:20:11Z",
+          "labels": [],
+          "summary": "OSM-note 5686262 avser relation 11565000. Delad väg med skogsrelation kräver separat verifiering.",
+          "proposal": "Jämför gällande beslutsyta och kontrollera relationernas beroenden i JOSM."
+        },
+        {
+          "number": 175,
+          "title": "Geodatarådet: Gemensam Data Dictionary med SSOT, metodbeskrivning och spårbart dataansvar – EEA som förebild",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/175",
+          "state": "open",
+          "created_at": "2026-12-21T12:09:28Z",
+          "labels": [
+            "Geodatarådet"
+          ],
+          "summary": "Gemensam Data Dictionary med SSOT, metod, ansvar och EEA som förebild.",
+          "proposal": "Publicera ett litet datakontrakt och testa hur ett ansvarsskifte kan följas."
+        },
+        {
+          "number": 174,
+          "title": "Geodatarådet: Tombstones med maskinläsbara skäl – även på värdenivå (Wikidata som förebild)",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/174",
+          "state": "open",
+          "created_at": "2026-12-21T11:49:21Z",
+          "labels": [
+            "Geodatarådet"
+          ],
+          "summary": "Våckelbergets skogar som testfall för maskinläsbara förändringsskäl och proveniens på värdenivå.",
+          "proposal": "Skilj ersatt, föråldrat och felaktigt värde; bevara historik."
+        },
+        {
+          "number": 172,
+          "title": "Länka felrapporter mellan plattformar så att källfel och följdfel går att skilja åt",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/172",
+          "state": "open",
+          "created_at": "2026-12-19T18:28:19Z",
+          "labels": [],
+          "summary": "Länka felrapporter över plattformar så källfel och följdfel kan skiljas.",
+          "proposal": "Använd #178 som konkret pilot."
+        },
+        {
+          "number": 170,
+          "title": "Vision för Geodatarådet: Skalbar geodatainfrastruktur med människor och AI – utan Maintenance Hell",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/170",
+          "state": "open",
+          "created_at": "2026-12-19T17:38:58Z",
+          "labels": [],
+          "summary": "Vision för skalbar samverkan mellan människor och AI utan Maintenance Hell.",
+          "proposal": "Mät lösta och förvaltningsbara problem, inte antal issues."
+        }
+      ],
+      "blockers": [
+        {
+          "text": "Rikstäckande Wikidatafråga fick timeout. API-omförsök verifierade endast fyra kända QID, inte ett nytt rikstäckande resultat.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "text": "Taginfo-data har egen källtid; senaste mätningen uppdaterade inte OSM-kartans geometrier. Jämför samma metod och urval.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "text": "De rapporterade geometrifelen och OSM-medlemskapen är ännu inte oberoende verifierade. Inga automatiska externa ändringar har gjorts.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/178"
+        },
+        {
+          "text": "Kommunarbetets faktiska startläge och antal granskade kommuner är inte inventerade. Redovisa inte 0 eller annan siffra utan stöd."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Möteslogg #177",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/177"
+        },
+        {
+          "label": "Morgonmätning 21 december",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "label": "Föregående mätning",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        },
+        {
+          "label": "OSM note 5686262",
+          "url": "https://www.openstreetmap.org/note/5686262"
+        },
+        {
+          "label": "Skyddad Natur – Höljerudsforsarna",
+          "url": "https://skyddadnatur.naturvardsverket.se/sknat/?nvrid=2000555"
+        },
+        {
+          "label": "Wikidata Q10532533",
+          "url": "https://www.wikidata.org/wiki/Q10532533"
+        },
+        {
+          "label": "OSM way 842784772",
+          "url": "https://www.openstreetmap.org/way/842784772"
+        },
+        {
+          "label": "OSM way 66000298",
+          "url": "https://www.openstreetmap.org/way/66000298"
+        },
+        {
+          "label": "OSM skogsrelation 5947007",
+          "url": "https://www.openstreetmap.org/relation/5947007"
+        },
+        {
+          "label": "Datakatalog",
+          "url": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/"
+        },
+        {
+          "label": "Arkitekturmönster",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/arkitektur/?lang=sv"
+        },
+        {
+          "label": "Nyheter",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/whats_new/?lang=sv"
+        },
+        {
+          "label": "README",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige"
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "published_at": "2026-12-19T14:19:54.256Z",
       "period": "18–19 december 2026, inklusive Magnus eftermiddagsuppdatering",
