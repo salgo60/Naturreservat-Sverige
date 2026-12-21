@@ -18,7 +18,7 @@
 
 Projektet började med att synkronisera data om Sveriges naturreservat mellan Naturvårdsverket, OpenStreetMap och Wikidata. Nu använder vi konkreta avvikelser som underlag för ett större experiment: **hur kan vi arbeta agilt och öppet med AI-agenter, beständiga identifierare, spårbarhet och kontinuerlig återkoppling till dataägarna?**
 
-Det är ett oberoende hobbyprojekt och en proof of concept (POC), inte en officiell myndighetstjänst. Vi vill visa vad som går att göra och ge bland andra Geodatarådet en konkret arbetsmodell att diskutera.
+Det är ett oberoende hobbyprojekt och en proof of concept (POC), inte en officiell myndighetstjänst. Vi vill visa vad som går att göra och ge bland andra [Geodatarådet](https://www.lantmateriet.se/geodataradet) (label [Geodatarådet](https://github.com/salgo60/Naturreservat-Sverige/issues?q=is%3Aissue++label%3AGeodatar%C3%A5det) / [Ev. möte #63](https://github.com/salgo60/Naturreservat-Sverige/issues/63)) en konkret arbetsmodell att diskutera.
 
 ## 🤝 Scrum of Scrums – två team, en gemensam backlogg
 
