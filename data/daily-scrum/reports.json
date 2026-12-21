@@ -3,10 +3,10 @@
   "reports": [
     {
       "date": "2026-12-21",
-      "published_at": "2026-12-21T13:20:45Z",
+      "published_at": "2026-12-21T14:01:41Z",
       "period": "20–21 december 2026 · Magnus och båda teamen",
       "title": "Kommun för kommun – OSM-täckning ökar, fokus på säkra geometrier",
-      "summary": "Magnus uppdaterar OpenStreetMap och förbättrar Tampermonkey-script. Dagens Taginfo-kontroll visar 4 526 exakta NVRID-träffar av 6 040 gällande naturreservat, 135 fler än föregående jämförbara mätning. Tre sakfrågor behöver manuell kontroll; relation 11565000 och Höljerudsforsarna hör ihop i OSM-note 5686262. Team 1 har förnyat README och Team 2 har publicerat Data Dictionary-mönstret. Nästa steg är kommunvis granskning av alla 290 kommuner.",
+      "summary": "Magnus uppdaterar OpenStreetMap och förbättrar Tampermonkey-script. Dagens Taginfo-kontroll visar 4 526 exakta NVRID-träffar av 6 040 gällande naturreservat, 135 fler än föregående jämförbara mätning. Tre sakfrågor behöver manuell kontroll; relation 11565000 och Höljerudsforsarna hör ihop i OSM-note 5686262. Team 1 har förnyat README och Team 2 har publicerat Data Dictionary-mönstret. Nästa steg är kommunvis granskning av alla 290 kommuner. Två nya arkitekturmönster har publicerats: Impact Analysis by Design (#180) och Continuous Data Quality (#179).",
       "meeting_issue": "https://github.com/salgo60/Naturreservat-Sverige/issues/177",
       "metrics": [
         {
@@ -57,6 +57,14 @@
         {
           "text": "Dagens Daily Scrum har en möteslogg på GitHub (#177).",
           "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/177"
+        },
+        {
+          "text": "Team 1 + Team 2: Impact Analysis by Design (#180) dokumenterat som arkitekturmönster och publicerat på auditwebben, på svenska och engelska.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/arkitektur/?lang=sv#impact-analysis-by-design"
+        },
+        {
+          "text": "Team 1 + Team 2: Continuous Data Quality (#179) dokumenterat som arkitekturmönster och publicerat på auditwebben, på svenska och engelska.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/arkitektur/?lang=sv#continuous-data-quality"
         }
       ],
       "magnus": [
@@ -93,7 +101,8 @@
           "next": "Samla NVRID, QID, OSM-ID, aktuell geometri, beslut och berörda relationer. Verifiera och dokumentera skillnaden före ändring och återverifiera efteråt.",
           "issues": [
             174,
-            178
+            178,
+            180
           ],
           "owner": "Magnus · Team 1 – föreslaget"
         },
@@ -122,12 +131,37 @@
           "next": "Bevara länken mellan note, NVRID, OSM-relation, sakärende och eventuell changeset. Stäng inte noten innan felet faktiskt avhjälpts.",
           "issues": [
             172,
-            178
+            178,
+            179
           ],
           "owner": "Magnus · Team 1 – föreslaget"
         }
       ],
       "issues": [
+        {
+          "number": 179,
+          "title": "Geodatarådet: Continuous Data Quality – samverkande människor och AI-agenter med publika backlogs",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/179",
+          "state": "open",
+          "created_at": "2026-12-21T13:56:49Z",
+          "labels": [
+            "Geodatarådet"
+          ],
+          "summary": "Föreslaget mönster för samordnad kontinuerlig datakvalitet över organisationsgränser, med två AI-stödda team som POC.",
+          "proposal": "Demonstrera en spårbar återkopplingsloop fram till återverifiering och test av felaktiga AI-förslag."
+        },
+        {
+          "number": 180,
+          "title": "Geodatarådet: Impact Analysis by Design – förstå beroenden före ändring av geodata",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/180",
+          "state": "open",
+          "created_at": "2026-12-21T13:56:50Z",
+          "labels": [
+            "Geodatarådet"
+          ],
+          "summary": "Föreslaget mönster: identifiera och analysera kända och okända beroenden före geodataändring. Höljerudsforsarna är ett testfall, inte ett verifierat fel.",
+          "proposal": "Publicera ett maskinläsbart konsekvensanalys-exempel och reproducerbart före/efter-test."
+        },
         {
           "number": 178,
           "title": "Höljerudsforsarna (NVRID 2000555) – kontrollera OSM-geometri och delad yttergräns",
@@ -252,6 +286,18 @@
         {
           "label": "README",
           "url": "https://github.com/salgo60/Naturreservat-Sverige"
+        },
+        {
+          "label": "Arkitekturmönster · Impact Analysis by Design #180",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/arkitektur/?lang=sv#impact-analysis-by-design"
+        },
+        {
+          "label": "Arkitekturmönster · Continuous Data Quality #179",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/arkitektur/?lang=sv#continuous-data-quality"
+        },
+        {
+          "label": "Nyheter – två nya arkitekturmönster",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/whats_new/?lang=sv#daily-scrum-arkitektur-2026-12-21"
         }
       ]
     },
