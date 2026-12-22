@@ -2,6 +2,244 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T11:06:37.656Z",
+      "period": "21–22 december 2026 · Magnus och båda teamen",
+      "title": "Från manuell datastädning till kontinuerlig geometrikontroll",
+      "summary": "Magnus har delat Härmanös Wikipediaartikel och rapporterat två misstänkta geometrifel. Team 1 föreslås ta fram verifierbara jämförelser av NV, OSM och Commons. Team 2 har publicerat en sanitetscheck för QID i building, men livekontrollen fick timeout. Kartans OSM-data är från 19 december; daglig uppdatering har schemalagts, första körning 23 december. Ingen ny nationell mätning har verifierats idag.",
+      "meeting_issue": "https://github.com/salgo60/Naturreservat-Sverige/issues/186",
+      "metrics": [
+        {
+          "label": "Gällande naturreservat (21 dec, äldre)",
+          "value": 6040,
+          "total": 6040,
+          "previous": 6040,
+          "observed_at": "2026-12-21T09:34:05.462757Z",
+          "method": "Naturvårdsregistrets gällande NR-urval Återanvänds i dagens rapport; inte en ny mätning.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "label": "OSM · exakta ref:NVRID (Taginfo) (21 dec, äldre)",
+          "value": 4526,
+          "total": 6040,
+          "previous": 4391,
+          "observed_at": "2026-12-20T00:59:41Z",
+          "method": "Exakta Taginfo-värden mot samma register; kontrollerat 21/12. Jämför inte med Geofabrik-kartans annat källtidsläge. Återanvänds i dagens rapport; inte en ny mätning.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "label": "Wikidata · P3613 (19 dec, äldre)",
+          "value": 6040,
+          "total": 6040,
+          "previous": null,
+          "observed_at": "2026-12-19T04:36:38Z",
+          "method": "Senast verifierade rikstäckande mätning 19/12; dagens fråga fick timeout. Inte garanti för unik QID eller rätt geometri. Återanvänds i dagens rapport; inte en ny mätning.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-19-night-refresh.json"
+        }
+      ],
+      "done": [
+        {
+          "text": "Team 1: Ålidberget – länkröta i föreskriftslänk (#182).",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/182"
+        },
+        {
+          "text": "Team 1: Stenmyran – länkröta i föreskriftslänk (#183).",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/183"
+        },
+        {
+          "text": "Team 1: Höljerudsforsarna, 21 december: jämförelse av OSM v5 och NV:s WFS gav 55,16 respektive 44,15 ha. Delat outer-medlemskap verifierat; ingen ändring i OSM.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/178"
+        },
+        {
+          "text": "Team 2: sanitetscheck för felplacerade QID i building är publicerad v318. Historiskt positivt och syntetiskt negativt regressionstest godkända; färskt rikstäckande svar ännu inte verifierat.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/sanitetscheck-wikidata/?lang=sv"
+        },
+        {
+          "text": "Daglig uppdatering av kartlagren schemalagd omkring kl. 05.30 svensk tid, alla dagar inklusive helger; första körning 23 december. Inga nya källtider ännu.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/updates/?lang=sv"
+        },
+        {
+          "text": "Dagens möteslogg #186 finns på GitHub.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/186"
+        }
+      ],
+      "magnus": [
+        {
+          "text": "Gullmarn saknas enligt dagens genomgång. Undersök naturvårdsområden som separat skyddsform."
+        },
+        {
+          "text": "Härmanö: ön och reservatet har separerats på Wikipedia.",
+          "url": "https://sv.wikipedia.org/wiki/H%C3%A4rman%C3%B6_naturreservat"
+        },
+        {
+          "text": "Baktrågens naturreservat: rapporterad geometrisk avvikelse för OSM-relation 11587017; note 5687733.",
+          "url": "https://www.openstreetmap.org/note/5687733"
+        },
+        {
+          "text": "Nittenmossen NVR-ID 2014826: rapporterad OSM-geometriavvikelse; note 5688327.",
+          "url": "https://www.openstreetmap.org/note/5688327"
+        },
+        {
+          "text": "Nittenmossens officiella geometri verkar enligt Magnus oförändrad sedan bildandet; kontrollera beslutet.",
+          "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1023731"
+        },
+        {
+          "text": "Två fall av felaktig building-tagg rapporterade. Fråga om teststatus.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/181"
+        },
+        {
+          "text": "Timeout vid kategorigenomgång i Tampermonkey 1.4.1. Manuell kvalitetssäkring tar tid."
+        }
+      ],
+      "focus": [
+        {
+          "title": "Jämför tre geometrier",
+          "why": "Baktrågen och Nittenmossen visar behovet av automatiska jämförelser; samma NVRID räcker inte som garant för samma yta.",
+          "next": "Bygg reproducerbart test med NV-yta, OSM och Commons P3896, geometriversioner, differensytor och export; använd Höljerudsforsarna som regressionstest.",
+          "issues": [
+            178,
+            180,
+            186
+          ],
+          "owner": "Team 1 – förslag"
+        },
+        {
+          "title": "Visualisera avvikelser och P3896",
+          "why": "Konsumenten behöver kunna se saknad Commons-geometri, skillnader och källtider utan manuell jämförelse.",
+          "next": "Visa Team 1:s resultat-ID och differensytor; inventera Gullmarn och naturvårdsområden separat; kontrollera P3896-täckning och skilj saknad uppgift från hämtfel.",
+          "issues": [
+            186
+          ],
+          "owner": "Team 2 – förslag"
+        },
+        {
+          "title": "Färska kartdata och sanitetscheck",
+          "why": "OSM-kartans sparade urval är äldre än Taginfo-statistiken. Färsk Overpass-kontroll av building-regeln fick timeout.",
+          "next": "Schemalagd kartuppdatering 23 december. Följ upp #181 och kommunvisa hämtningar utan aggressiva försök. Bevara tidigare källtider vid fel.",
+          "issues": [
+            181,
+            186
+          ],
+          "owner": "Team 2 – kartuppdatering; Team 1 – test"
+        }
+      ],
+      "issues": [
+        {
+          "number": 181,
+          "title": "Sanitetscheck OSM – Wikidata-QID har av misstag hamnat i building",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/181",
+          "state": "open",
+          "created_at": "2026-12-21T14:17:29Z",
+          "labels": [
+            "OSM"
+          ],
+          "summary": "Sanitetscheck publicerad; rikstäckande livekontroll ej verifierad.",
+          "proposal": "Verifiera färskt Overpass-svar."
+        },
+        {
+          "number": 182,
+          "title": "Länkröta Ålidberget - nvrid=2010952",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/182",
+          "state": "open",
+          "created_at": "2026-12-21T14:35:20Z",
+          "labels": [
+            "Länkröta föreskrifter"
+          ],
+          "summary": "Rapporterad länkröta i dokumentlänk.",
+          "proposal": "Verifiera korrekt dokument och omdirigering."
+        },
+        {
+          "number": 183,
+          "title": "Länkröta Stenmyran - nvrid=2014422",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/183",
+          "state": "open",
+          "created_at": "2026-12-21T14:38:37Z",
+          "labels": [
+            "Länkröta föreskrifter"
+          ],
+          "summary": "Rapporterad länkröta i dokumentlänk.",
+          "proposal": "Verifiera korrekt dokument och omdirigering."
+        },
+        {
+          "number": 178,
+          "title": "Höljerudsforsarna (NVRID 2000555) – kontrollera OSM-geometri och delad yttergräns",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/178",
+          "state": "open",
+          "created_at": "2026-12-21T13:20:11Z",
+          "labels": [],
+          "summary": "Jämförelse av geometrier och delat medlemskap utförd; rättning återstår.",
+          "proposal": "Följ upp reproducerbar test och spårbara beroenden."
+        },
+        {
+          "number": 180,
+          "title": "Geodatarådet: Impact Analysis by Design – förstå beroenden före ändring av geodata",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/180",
+          "state": "open",
+          "created_at": "2026-12-21T13:56:50Z",
+          "labels": [
+            "Geodatarådet"
+          ],
+          "summary": "Konsekvensanalys före ändringar i delade geometrier.",
+          "proposal": "Följ upp reproducerbar test och spårbara beroenden."
+        }
+      ],
+      "blockers": [
+        {
+          "text": "Tampermonkey 1.4.1: rapporterad OSM-timeout vid genomgång av en hel kategori.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/186"
+        },
+        {
+          "text": "Sanitetscheckens livekörning fick timeout, aktuellt antal fel är okänt.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/181#issuecomment-7915281621"
+        },
+        {
+          "text": "Kartan visar OSM-underlag 2026-12-19 04:36:19 UTC och Wikidata 04:36:40 UTC. Den 21 december uppdaterades Taginfo-statistiken men inte kartlagret.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/karta/?lang=sv&layers=osmnonvr"
+        },
+        {
+          "text": "Baktrågens och Nittenmossens geometrifel är rapporterade observationer, inte oberoende verifierade. Inga automatiska externa ändringar."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Möteslogg #186",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/186"
+        },
+        {
+          "label": "Föregående mätning",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-21-scheduled.json"
+        },
+        {
+          "label": "Karta och källtider",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/karta/?lang=sv&layers=osmnonvr"
+        },
+        {
+          "label": "Baktrågen – OSM relation",
+          "url": "https://www.openstreetmap.org/relation/11587017"
+        },
+        {
+          "label": "Nittenmossen – OSM note",
+          "url": "https://www.openstreetmap.org/note/5688327"
+        },
+        {
+          "label": "Nittenmossen – handling",
+          "url": "https://geodata.naturvardsverket.se/handlingar/rest/dokument/1023731"
+        },
+        {
+          "label": "Wikidata – P3896",
+          "url": "https://www.wikidata.org/wiki/Property:P3896"
+        },
+        {
+          "label": "Sanitetscheck",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/sanitetscheck-wikidata/?lang=sv"
+        },
+        {
+          "label": "GitHub datakatalog",
+          "url": "https://salgo60.github.io/Naturreservat-Sverige/data/naturdata/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "published_at": "2026-12-21T14:01:41Z",
       "period": "20–21 december 2026 · Magnus och båda teamen",
