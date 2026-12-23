@@ -2,6 +2,275 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T14:15:21Z",
+      "period": "22–23 december 2026 · eftermiddagsuppdatering",
+      "title": "Från manuell datastädning till kontinuerlig kvalitetssäkring och data round-tripping",
+      "summary": "Två nya naturreservat sedan gårdagens sex, uppdaterat OSM-kartunderlag och en testbar återkopplingsloop. Magnus fokuserar på NVRID, tre geometrier och Möja vandrarhem som livscykeltest. Team 1 dokumenterar nya sakärenden; Team 2 redovisar tidsstämplade mätningar. Korrekt identitet är nödvändig men räcker inte för verifierad kvalitet.",
+      "metrics": [
+        {
+          "label": "Gällande naturreservat",
+          "value": 6048,
+          "total": 6048,
+          "previous": 6046,
+          "observed_at": "2026-12-23T05:11:21Z",
+          "method": "Gällande NR enligt REST; WFS nationell antalskontroll ger samma antal. +2 sedan 22 december.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "label": "Wikidata · P3613",
+          "value": 6046,
+          "total": 6048,
+          "previous": null,
+          "observed_at": "2026-12-23T05:10:12.522389Z",
+          "method": "Minst ett icke-avskrivet påstående; inte garanti för unik QID eller rätt geometri.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "label": "OSM · exakta NVRID i kartunderlag",
+          "value": 4731,
+          "total": 6048,
+          "previous": 4487,
+          "observed_at": "2026-12-23T05:00:00Z",
+          "method": "Geofabrik Sverigeutdrag med ändringsfiler, jämfört mot samma aktuella register. +244 sedan källtid 19 dec; havs- och gränstäckning ej fullt verifierad.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "label": "OSM · exakt ref:NVRID (Taginfo)",
+          "value": 4682,
+          "total": 6048,
+          "previous": null,
+          "observed_at": "2026-12-22T00:59:06Z",
+          "method": "Global taggvärdeslista matchad mot aktuellt NR-urval; kontrollerad 23 dec. Inte kartunderlagets mätning.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "label": "Wikidata · P3896-länkar",
+          "value": 6045,
+          "total": 6048,
+          "previous": null,
+          "observed_at": "2026-12-23T05:10:26.046315Z",
+          "method": "Länkförekomst; Commons-filers existens, revision och geometri är inte omverifierade.",
+          "source": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        }
+      ],
+      "magnus": [
+        {
+          "text": "Fokus på NVRID-kopplingar i OSM; fortsätt kommunvis genomgång.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/191"
+        },
+        {
+          "text": "Okulär geometribesiktning: jämför NV, OSM och Commons; saknat P3896 ska inte stoppa jämförelsen.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/191"
+        },
+        {
+          "text": "Möja vandrarhem som data round-tripping-test: verklig förändring, datakällor, konsumenter och återkoppling till dataägaren.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/192"
+        },
+        {
+          "text": "Morgonillustrationen visar Tampermonkey, geometrigranskning och återkopplingsloopen. De sex nya reservaten i bilden avser mätningen 22 december.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/daily-scrum/images/2026-12-23.png"
+        }
+      ],
+      "done": [
+        {
+          "text": "Två nya gällande naturreservat sedan 22 december: Båstnäsbranterna (2201514, Årjäng) och Milkullens naturreservat (2201993, Filipstad). REST och WFS-geometri hämtade.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-new-reserves.json"
+        },
+        {
+          "text": "OSM-kartunderlag uppdaterat till källtid 23 december 05:00 UTC. +244 exakta NVRID-träffar mot samma register jämfört med kartunderlaget 19 december.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "text": "Sex nya sakärenden #190–#195 dokumenterar länkröta, geometrikontroll, Möja, Reliability, FAIR-benchmark och LM-MCP.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/195"
+        },
+        {
+          "text": "Egen möteslogg #196 skapad med länkar till sakärendena.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/196"
+        }
+      ],
+      "focus": [
+        {
+          "title": "NVRID och tre geometrier – Idåsen som regressionstest",
+          "why": "Positiv WFS-geometri kan finnas även när areaHa=0; korrekt ID räcker inte för korrekt avgränsning.",
+          "next": "Testa NV, OSM och Commons med separata lager, källversioner och hantering av saknat P3896; exportera .map utan automatisk publicering.",
+          "issues": [
+            191,
+            188
+          ],
+          "owner": "Magnus · Team 2 (förslag)"
+        },
+        {
+          "title": "Data round-tripping – Möja som benchmark",
+          "why": "Tombstone med missing bevarar identitet men är inte bevis på att ändringen nått alla konsumenter.",
+          "next": "Dokumentera observation, verifiering, källans ansvar och testresultat för varje plattform enligt FAIR-checklistan.",
+          "issues": [
+            192,
+            193,
+            194
+          ],
+          "owner": "Team 1 · Team 2 (förslag)"
+        },
+        {
+          "title": "Två nya reservat – verifiera identitet och areal",
+          "why": "6 048 gällande i NV, 6 046 med P3613 i dagens mätning. Milkullen har areaHa=0 trots WFS-geometri.",
+          "next": "Kontrollera NVRID-kopplingar, beslut, OSM och Commons innan nya objekt skapas; följ upp nollvärdet.",
+          "issues": [
+            188,
+            189
+          ],
+          "owner": "Magnus · Team 2 (förslag)"
+        },
+        {
+          "title": "LM-MCP och maskinläsbar geografisk kunskap",
+          "why": "RA-MCP är en förebild för AI-agenters åtkomst till myndighetsdata.",
+          "next": "Utforma ett avgränsat förslag för identifierarupplösning, geometri, förändringar och proveniens.",
+          "issues": [
+            195
+          ],
+          "owner": "Team 1 (förslag)"
+        }
+      ],
+      "issues": [
+        {
+          "number": 195,
+          "title": "Vision LM-MCP – från Min karta till Sveriges geografiska kunskapsinfrastruktur för människor och AI-agenter",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/195",
+          "state": "open",
+          "created_at": "2026-12-23T12:03:50Z",
+          "labels": [
+            "Geodatarådet"
+          ],
+          "summary": "Vision LM-MCP med RA-MCP som inspiration.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        },
+        {
+          "number": 194,
+          "title": "Open Data Architecture Benchmark – Möja vandrarhem som referenstest",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/194",
+          "state": "open",
+          "created_at": "2026-12-23T09:20:11Z",
+          "labels": [],
+          "summary": "FAIR-benchmark med testbara kriterier och okänd status.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        },
+        {
+          "number": 193,
+          "title": "Arkitekturmönster: Community Verification, Reliability och Data Round-tripping",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/193",
+          "state": "open",
+          "created_at": "2026-12-23T09:02:24Z",
+          "labels": [
+            "Naturvårdsverket",
+            "Geodatarådet"
+          ],
+          "summary": "Reliability, communityevidens och spårbar verifiering.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        },
+        {
+          "number": 192,
+          "title": "Möja STF vandrarhem på olika plattformar",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/192",
+          "state": "open",
+          "created_at": "2026-12-23T08:24:49Z",
+          "labels": [],
+          "summary": "Möja vandrarhem: samma företeelse i olika ekosystem.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        },
+        {
+          "number": 191,
+          "title": "Tampermonkey: okulär geometribesiktning och Commons-export när P3896 saknas",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/191",
+          "state": "open",
+          "created_at": "2026-12-23T07:04:06Z",
+          "labels": [
+            "Tampermonkey"
+          ],
+          "summary": "Idåsen: jämför tre geometrier och exportera Commons-kod.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        },
+        {
+          "number": 190,
+          "title": "Länkröta Kvarnsjön - nvrid 2000392",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/190",
+          "state": "open",
+          "created_at": "2026-12-23T05:36:49Z",
+          "labels": [],
+          "summary": "Kvarnsjön 2000392: misstänkt länkröta.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        },
+        {
+          "number": 189,
+          "title": "6 nya naturreservat – 2026-12-22: följ upp Wikidata, OSM, Wikipedia och Commons",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/189",
+          "state": "open",
+          "created_at": "2026-12-22T17:58:11Z",
+          "labels": [
+            "OSM",
+            "Wikidata"
+          ],
+          "summary": "Sex nya gällande reservat från 22 december.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        },
+        {
+          "number": 188,
+          "title": "Antipattern: 0 är inte okänt – saknade arealvärden blir falska fakta i geodata",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/188",
+          "state": "open",
+          "created_at": "2026-12-22T17:09:38Z",
+          "labels": [
+            "Naturvårdsverket",
+            "Geodatarådet",
+            "Geodataportalen"
+          ],
+          "summary": "Noll är inte okänt – saknade arealvärden.",
+          "proposal": "Se sakärendets testbara nästa steg."
+        }
+      ],
+      "blockers": [
+        {
+          "text": "Olika källtider och metoder: jämför inte Taginfo direkt med kartans Geofabrik-underlag.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "text": "Ingen full omverifiering av äldre reservatsgeometrier, Commons-filrevisioner eller Wikipediaartiklars existens i dagens körning.",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "text": "API-fel och osäkra länkar får inte tolkas som att objekt saknas.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/190"
+        },
+        {
+          "text": "Full end-to-end-verifiering av Möja återstår.",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/194"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Daglig kartmätning 23 december",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-daily-map.json"
+        },
+        {
+          "label": "Två nya naturreservat – REST och WFS",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-new-reserves.json"
+        },
+        {
+          "label": "Schemalagd mätning 23 december",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/data/measurements/2026-12-23-scheduled.json"
+        },
+        {
+          "label": "GitHub · möteslogg #196",
+          "url": "https://github.com/salgo60/Naturreservat-Sverige/issues/196"
+        },
+        {
+          "label": "Arkitekturmönster",
+          "url": "https://naturreservat-sverige-open-data-audit.salgo60.chatgpt.site/arkitektur/?lang=sv"
+        }
+      ],
+      "meeting_issue": "https://github.com/salgo60/Naturreservat-Sverige/issues/196"
+    },
+    {
       "date": "2026-12-22",
       "published_at": "2026-12-22T11:06:37.656Z",
       "period": "21–22 december 2026 · Magnus och båda teamen",
