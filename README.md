@@ -1,5 +1,7 @@
 # 🌲 Naturreservat Sverige – Open Data Audit
 
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/7affbd93-f09c-4627-bcbf-c9041a4eabb6" />
+
 **En öppen dataaudit, en agil testbädd och ett experiment i hur människor och AI-agenter kan skapa bättre länkade geodata tillsammans.**
 
 > **Linked Data Needs Linked People!**  
