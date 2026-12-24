@@ -24721,8 +24721,8 @@
    "Vindeln"
   ],
   "2030949": [
-   57.06902,
-   15.26369,
+   57.06901,
+   15.27174,
    "Kronobergs Län",
    "Uppvidinge"
   ],
@@ -36120,6 +36120,12 @@
    "Västerbottens Län",
    "Storuman"
   ],
+  "2201229": [
+   56.59013,
+   15.80998,
+   "Kalmar Län",
+   "Kalmar, Nybro"
+  ],
   "2201230": [
    59.62929,
    18.46626,
@@ -36197,6 +36203,12 @@
    13.95606,
    "Skåne Län",
    "Osby"
+  ],
+  "2201310": [
+   57.04747,
+   16.09792,
+   "Kalmar Län",
+   "Högsby"
   ],
   "2201311": [
    56.25459,
@@ -36372,6 +36384,18 @@
    "Västra Götalands Län",
    "Göteborg"
   ],
+  "2201470": [
+   57.16754,
+   15.59574,
+   "Kalmar Län",
+   "Högsby"
+  ],
+  "2201472": [
+   57.32304,
+   17.0478,
+   "Kalmar Län",
+   "Borgholm"
+  ],
   "2201477": [
    63.29561,
    14.6204,
@@ -36419,6 +36443,12 @@
    17.11534,
    "Uppsala Län",
    "Heby"
+  ],
+  "2201514": [
+   59.33201,
+   11.83171,
+   "Värmlands Län",
+   "Årjäng"
   ],
   "2201521": [
    57.98574,
@@ -36534,6 +36564,12 @@
    "Norrbottens Län",
    "Gällivare, Kiruna"
   ],
+  "2201616": [
+   65.80009,
+   18.22932,
+   "Norrbottens Län",
+   "Arjeplog"
+  ],
   "2201620": [
    59.26803,
    18.06881,
@@ -36629,6 +36665,12 @@
    17.93839,
    "Uppsala Län",
    "Uppsala"
+  ],
+  "2201752": [
+   66.05949,
+   18.60502,
+   "Norrbottens Län",
+   "Arjeplog, Arvidsjaur"
   ],
   "2201758": [
    55.94365,
@@ -36749,9 +36791,27 @@
    13.66592,
    "Värmlands Län",
    "Karlstad"
+  ],
+  "2201904": [
+   56.6812,
+   14.10519,
+   "Kronobergs Län",
+   "Älmhult"
+  ],
+  "2201993": [
+   59.81932,
+   13.97215,
+   "Värmlands Län",
+   "Filipstad"
+  ],
+  "2202033": [
+   56.63518,
+   14.72702,
+   "Kronobergs Län",
+   "Tingsryd, Växjö"
   ]
  },
- "utc": "2026-12-17T06:24:10.253394+00:00",
+ "utc": "2026-12-24T06:24:24.430720+00:00",
  "wiki": {
   "Q1018641": "Byrums raukar",
   "Q1019617": "Bödakustens östra",
@@ -37303,7 +37363,7 @@
   "Q10718509": "Vättlefjälls naturreservat",
   "Q10718657": "Vågsäters naturreservat",
   "Q10718658": "Vågsäter bokskog",
-  "Q10718676": "Vållö",
+  "Q10718676": "Vallö (naturreservat)",
   "Q10718678": "Vålådalens naturreservat",
   "Q10718713": "Vånsjöåsens naturreservat",
   "Q10723827": "Yttereneby naturreservat",
@@ -37703,7 +37763,6 @@
   "Q124632728": "Veddekbäckens naturreservat",
   "Q124632851": "Serpralidens naturreservat",
   "Q124632947": "Blybergets naturreservat",
-  "Q124632973": "Bratt-Gallabergets naturreservat",
   "Q124633871": "Låssbäckens naturreservat",
   "Q124635146": "Junköns naturreservat",
   "Q124635396": "Rådmanvikbergets naturreservat",
@@ -38289,6 +38348,15 @@
   "Q142621838": "Storåns naturreservat",
   "Q142622073": "Äspebergens naturreservat",
   "Q142622390": "Örstas naturreservat",
+  "Q142661568": "Pålsjömossens naturreservat",
+  "Q142734999": "Lulep Tjievtjenåjvves naturreservat",
+  "Q142826637": "Jalggas naturreservat",
+  "Q142879043": "Grötsjö naturreservat",
+  "Q142879090": "Ingelsunds naturreservat",
+  "Q142879101": "Tornasjöns naturreservat",
+  "Q142879118": "Bötas naturreservat",
+  "Q142879147": "Välsnäs kalkbarrskogs naturreservat",
+  "Q142879164": "Snappskogs naturreservat",
   "Q1437982": "Forsakar",
   "Q1438951": "Kosterhavets nationalpark",
   "Q1439607": "Stöttingfjällets naturreservat",
@@ -41078,7 +41146,6 @@
   "Q30170346": "Lettholmens naturreservat",
   "Q30170381": "Timmerhöjden",
   "Q30170390": "Stora Haddebo (naturreservat)",
-  "Q30170402": "Valö (naturreservat)",
   "Q30170412": "Södra Lämunds naturreservat",
   "Q30170418": "Sälsflotten",
   "Q30170431": "Munga-Sandarnas naturreservat",
@@ -42258,7 +42325,6 @@
   "Q5244280": "Vendelsöarnas naturreservat",
   "Q53343795": "Skåarnja",
   "Q53346338": "Oset och Rynningeviken",
-  "Q53377676": "Gotlandskusten",
   "Q5399314": "Kallgatburg",
   "Q5458610": "Flemingsbergsskogens naturreservat",
   "Q5520235": "Gamla Varbergs naturreservat",
