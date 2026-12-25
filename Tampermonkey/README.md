@@ -4,7 +4,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 
 | Skript | Version | Installation |
 |---|---:|---|
-| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.1.0.user.js) (#205) | 1.1.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.1.0.user.js) |
+| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.2.0.user.js) (#205) | 1.2.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.2.0.user.js) |
 | [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.1.user.js) | 2.4.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.1.user.js) |
 | [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) | 1.5.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) |
 | [Bildexpressen / K-samsök](Wikipedia-K-samsok-2.7.0.user.js) | 2.7.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikipedia-K-samsok-2.7.0.user.js) |
@@ -14,7 +14,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 1. Öppna [Nötbergets norra naturreservat, Q124511183](https://www.wikidata.org/wiki/Q124511183).
 2. Klicka på **Kontrollera NVR-ID** i panelen.
 3. Granska färgmarkerade rader. Gult = saknat värde; blått = saknad/inkomplett källa; rött = avvikelse; grönt = match; grått = ej verifierbart; lila = kandidat.
-4. Klicka på **Välj alla** för entydiga QS-förslag (namnkandidater måste granskas individuellt), eller markera enstaka rader. Klicka på **Avmarkera alla** för att börja om. Kopiera en eller flera valda QuickStatements-rader och kontrollera dem före import. Namnkandidater måste aktivt bekräftas. Kvalificerade befintliga påståenden och redan påbörjade referenser kompletteras manuellt. Ingen automatisk redigering i Wikidata.
+4. Klicka på **Välj alla** för entydiga QS-förslag (namnkandidater måste granskas individuellt), eller markera enstaka rader. Klicka på **Avmarkera alla** för att börja om. Kopiera en eller flera valda QuickStatements-rader och kontrollera dem före import. Namnkandidater måste aktivt bekräftas. Kvalificerade befintliga påståenden och redan påbörjade referenser kompletteras manuellt. Ingen automatisk redigering i Wikidata. Metria-migreringen nedan har en separat, uttryckligen bekräftad skrivfunktion.
 
 Källförslag: NVR-ID (P3613), faktiskt hämtdatum (P813), svensk titel (P1476) på formen `Skyddad natur: <namn> - <NVR-ID>`. Skriptet använder Naturvårdsverkets aktuella REST-post och WFS-yta. 0 eller null i areafältet är inte underlag för en nollarea; geometrisk area redovisas separat. Att en koordinat ligger i området styrker inte dess exakta värde. WDPA-ID, webbadress och jämförelse med Commons-filens geometri kräver ytterligare källor och ingår inte i denna version.
 
@@ -22,24 +22,34 @@ Källförslag: NVR-ID (P3613), faktiskt hämtdatum (P813), svensk titel (P1476) 
 
 - Klicka på **Kontrollera gamla källor** i panelen. Skriptet listar förekomster av referens-URL (P854) per påstående. Det kontrollerar endast offentliga värdnamn hos Googles och Cloudflares DNS-resolvrar, inte webbsidans HTTP-status. Sökväg och frågesträng skickas inte till DNS-tjänsterna.
 - Endast dubblad NXDOMAIN (värdnamnet hittas inte hos någon resolver) ger ett automatiskt borttagningsförslag. Tillfälliga fel, timeout och befintliga värdnamn med eventuellt brutna webbsidor kräver manuell kontroll.
-- Välj raderna och klicka på **Ta bort valda källor – kopiera QS3**. Öppna [QuickStatements 3.0](https://iw.toolforge.org/), välj V1, klistra in och granska. Kommandot `REMOVE_REF_BLOCK` tar bort ett referensblock, inte påståendet. Se [officiell dokumentation](https://meta.wikimedia.org/wiki/QuickStatements_3.0/Documentation/User_guide/en#Remove_qualifier_and_reference_(new)).
-- Arkivlänkar och annan proveniens, föråldrade, kvalificerade och tvetydiga påståenden skyddas. Om det saknas en annan källa som inte konstaterats död, lägg först till en verifierad ersättningskälla och gör om kontrollen. Skriptet hämtar påståendet igen före export och stoppar om referensen har ändrats. Det gör aldrig några egna redigeringar.
+- Välj raderna och klicka på **Ta bort valda källor – kopiera QS3**. Öppna [QuickStatements 3.0](https://iw.toolforge.org/qs-dev), välj V1, klistra in och granska. Kommandot `REMOVE_REF_BLOCK` tar bort ett referensblock, inte påståendet. Se [officiell dokumentation](https://meta.wikimedia.org/wiki/QuickStatements_3.0/Documentation/User_guide/en#Remove_qualifier_and_reference_(new)).
+- Arkivlänkar och annan proveniens, föråldrade, kvalificerade och tvetydiga påståenden skyddas. Innan borttagning måste användaren aktivt granska och bekräfta en kvarvarande källa för varje påstående. DNS NOERROR, timeout eller obekräftad källa räcker inte. Om ingen kvarvarande källa finns, lägg först till verifierad ersättningskälla och kör om kontrollen. Skriptet hämtar påståendet igen före export och stoppar om referensen har ändrats. Den generella QS-städningen gör aldrig några egna redigeringar.
 - Vid kontroll 2026-12-25 gav `nvpub.vic-metria.nu` NXDOMAIN hos båda resolvrarna. `geodata.naturvardsverket.se` gav NOERROR hos båda. Det är DNS-observationer, inte bevis om enskilda dokument. 
+
+### Metria → P3613 (1.2.0)
+
+Antimönster: [#45](https://github.com/salgo60/Naturreservat-Sverige/issues/45). Testobjekt: [Kloften Q30157803](https://www.wikidata.org/wiki/Q30157803), [NVR-ID 2013918](https://skyddadnatur.naturvardsverket.se/sknat/?nvrid=2013918).
+
+- **Metria → P3613** hittar den gamla, exakta REST-sökvägen på `nvpub.vic-metria.nu`, och matchar ID mot objektets entydiga P3613 och aktuella gällande REST-post. Felaktiga/konflikterande ID:n eller tvetydiga källblock stoppas.
+- **Välj alla migreringar** eller välj enstaka referensblock. Kopiera en granskningsbar JSON-plan med påstående-ID, referenshash och tidigare URL.
+- **Utför valda byten i Wikidata…** är separat från granskningsläget. Efter en uttrycklig bekräftelse använder användarens inloggade session Wikibase `wbsetreference` för varje exakt block. Skriptet kontrollerar aktuell revision, bevarar alla andra källfält och verifierar efter varje byte att påståendet, rang, bestämningar och andra källor är oförändrade. Vid fel stoppas resterande byten; ingen automatisk omstart. [API-dokumentation](https://www.wikidata.org/w/api.php?action=help&modules=wbsetreference).
+- QuickStatements används fortfarande för vanliga källförslag och generell städning. Enbart QuickStatements kan inte entydigt välja en befintlig referens efter dess hash och samtidigt bevara all historisk metadata, varför denna avgränsade funktion använder referens-API:t.
+- Kloften (revision 2587771996, 25 december 2026) har **13** gamla P854-referensblock för samma NVR-ID. P248, P577, P813 (inklusive ursprunglig tidszon) behålls. Areal 171,49 ha i ett äldre påstående skiljer sig från dagens REST 171,26 ha. Byte av adressen är inte en ny faktaverifiering; historiska värden och datum ändras inte.
 
 ### Reproducerbara tester
 
 Från repo-roten, Node.js:
 
 ```sh
-node --check Tampermonkey/Wikidata-Skyddad-natur-1.1.0.user.js
-node Tampermonkey/tests/wikidata-skyddad-natur-1.1.0.test.cjs
+node --check Tampermonkey/Wikidata-Skyddad-natur-1.2.0.user.js
+node Tampermonkey/tests/wikidata-skyddad-natur-1.2.0.test.cjs
 ```
 
 Frivilligt DOM-test (med simulerade Tampermonkey-API-anrop, inte en installerad webbläsartilläggstest):
 
 ```sh
 npm install --prefix /tmp/nvr-test-deps linkedom @xmldom/xmldom
-NODE_PATH=/tmp/nvr-test-deps/node_modules node Tampermonkey/tests/wikidata-skyddad-natur-1.1.0.test.cjs --dom
+NODE_PATH=/tmp/nvr-test-deps/node_modules node Tampermonkey/tests/wikidata-skyddad-natur-1.2.0.test.cjs --dom
 ```
 
-2026-12-25: syntax OK, 49 kärnkontroller och 14 DOM-kontroller godkända. Testdata är projektioner av faktiska svar för Q124511183 (revision 2587370631), 2052885 och WFS, med syntetiska ändringar för saknade värden/källor, DNS-fel och referensborttagning. Ingen verklig QS-import eller redigering genomfördes. Fullt Tampermonkey-test i användarens webbläsare återstår.
+2026-12-25: syntax, tidigare regressionstester och utökade DOM-tester godkända. Kloften: samtliga 13 exakta referensbyten simulerade med verifiering av historiska datum, rang, bestämningar, övriga källfält och konfliktstopp. Testdata är projektioner av faktiska svar; inga autentiserade Wikidata-anrop eller verkliga redigeringar utfördes under test. Användarens webbläsartest återstår.
