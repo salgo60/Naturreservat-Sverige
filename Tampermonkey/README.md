@@ -4,7 +4,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 
 | Skript | Version | Installation |
 |---|---:|---|
-| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.2.0.user.js) (#205) | 1.2.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.2.0.user.js) |
+| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.3.0.user.js) (#205) | 1.3.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.3.0.user.js) |
 | [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.1.user.js) | 2.4.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.1.user.js) |
 | [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) | 1.5.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) |
 | [Bildexpressen / K-samsök](Wikipedia-K-samsok-2.7.0.user.js) | 2.7.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikipedia-K-samsok-2.7.0.user.js) |
@@ -36,20 +36,31 @@ Antimönster: [#45](https://github.com/salgo60/Naturreservat-Sverige/issues/45).
 - QuickStatements används fortfarande för vanliga källförslag och generell städning. Enbart QuickStatements kan inte entydigt välja en befintlig referens efter dess hash och samtidigt bevara all historisk metadata, varför denna avgränsade funktion använder referens-API:t.
 - Kloften (revision 2587771996, 25 december 2026) har **13** gamla P854-referensblock för samma NVR-ID. P248, P577, P813 (inklusive ursprunglig tidszon) behålls. Areal 171,49 ha i ett äldre påstående skiljer sig från dagens REST 171,26 ha. Byte av adressen är inte en ny faktaverifiering; historiska värden och datum ändras inte.
 
+### Samordna NVR-källor (1.3.0)
+
+Efter migrering och en ny verifiering ska samma aktuella registerkälla inte finnas som flera olika referensblock. Klicka på **Samordna NVR-källor**:
+
+- Verifierade oförändrade påståenden får identiska P3613, P813 (dagens faktiska hämtdatum), P1476 (svensk titel). Om den aktuella källan redan finns, tas endast de exakta äldre dublettblocken bort. Annars ersätts ett äldre registerblock först och efterkontrolleras innan resterande äldre block tas bort. Namnkandidater bekräftas individuellt.
+- Vanliga QS-förslag för samma redan källbelagda och verifierade påstående ersätts av samordningsförslaget, inte ytterligare referens.
+- Annat källmaterial (arkiv, beslutshandlingar, etc.) och historiska källor till avvikande eller ej exakt verifierade uppgifter bevaras. Dagens datum får inte anges för ett äldre värde som dagens data inte styrker.
+- **Samordna valda källor i Wikidata…** kräver uttrycklig bekräftelse; använder referenshashar, revisionskontroll, efterkontroll och stopp vid fel. Inga ändringar vid hämtning/visning.
+
+Test: [Kloften Q30157803](https://www.wikidata.org/wiki/Q30157803) revision 2587781171. Tre påståenden hade dubletter (P31, P17, P814), tre ytterligare hade verifierbar äldre NVR-källa (P3613, kommun och förvaltare, de två senare namnkandidater). Sju historiska/ej verifierade påståenden lämnas orörda, bland annat ändrade areavärden och historisk geometri. Faktiska data lästes; alla ändringar simulerades. 
+
 ### Reproducerbara tester
 
 Från repo-roten, Node.js:
 
 ```sh
-node --check Tampermonkey/Wikidata-Skyddad-natur-1.2.0.user.js
-node Tampermonkey/tests/wikidata-skyddad-natur-1.2.0.test.cjs
+node --check Tampermonkey/Wikidata-Skyddad-natur-1.3.0.user.js
+node Tampermonkey/tests/wikidata-skyddad-natur-1.3.0.test.cjs
 ```
 
 Frivilligt DOM-test (med simulerade Tampermonkey-API-anrop, inte en installerad webbläsartilläggstest):
 
 ```sh
 npm install --prefix /tmp/nvr-test-deps linkedom @xmldom/xmldom
-NODE_PATH=/tmp/nvr-test-deps/node_modules node Tampermonkey/tests/wikidata-skyddad-natur-1.2.0.test.cjs --dom
+NODE_PATH=/tmp/nvr-test-deps/node_modules node Tampermonkey/tests/wikidata-skyddad-natur-1.3.0.test.cjs --dom
 ```
 
-2026-12-25: syntax, tidigare regressionstester och utökade DOM-tester godkända. Kloften: samtliga 13 exakta referensbyten simulerade med verifiering av historiska datum, rang, bestämningar, övriga källfält och konfliktstopp. Testdata är projektioner av faktiska svar; inga autentiserade Wikidata-anrop eller verkliga redigeringar utfördes under test. Användarens webbläsartest återstår.
+2026-12-25: syntax, tidigare kärnregressioner och utökade DOM-test godkända. Kloften: sex samordnade påståenden i simulering (tre dubletter borttagna, tre äldre källor förnyade), sju orörda; idempotens, arkivskydd, revisionskonflikt och stopp vid misslyckad efterkontroll testade. Inga autentiserade Wikidata-anrop eller verkliga redigeringar utfördes under test.
