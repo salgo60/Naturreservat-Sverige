@@ -4,7 +4,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 
 | Skript | Version | Installation |
 |---|---:|---|
-| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.3.0.user.js) (#205) | 1.3.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.3.0.user.js) |
+| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.3.1.user.js) (#205) | 1.3.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.3.1.user.js) |
 | [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.1.user.js) | 2.4.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.1.user.js) |
 | [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) | 1.5.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) |
 | [Bildexpressen / K-samsök](Wikipedia-K-samsok-2.7.0.user.js) | 2.7.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikipedia-K-samsok-2.7.0.user.js) |
@@ -47,20 +47,29 @@ Efter migrering och en ny verifiering ska samma aktuella registerkälla inte fin
 
 Test: [Kloften Q30157803](https://www.wikidata.org/wiki/Q30157803) revision 2587781171. Tre påståenden hade dubletter (P31, P17, P814), tre ytterligare hade verifierbar äldre NVR-källa (P3613, kommun och förvaltare, de två senare namnkandidater). Sju historiska/ej verifierade påståenden lämnas orörda, bland annat ändrade areavärden och historisk geometri. Faktiska data lästes; alla ändringar simulerades. 
 
+### Maxlag och API-kontakt (1.3.1)
+
+Wikimedia rekommenderar [Api-User-Agent](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy/en) för webbläsarklienter, inte e-post i Accept. Skriptet identifierar sig med version och projektets GitHub-länk. Under **API-inställningar** kan användaren spara en frivillig e-postkontakt lokalt i Tampermonkey; den skickas endast som del av Api-User-Agent till Wikidatas API, inte till register- eller DNS-tjänster. Inga personliga adresser hårdkodas i repositoryt.
+
+- Behåller `maxlag=5`. Vid uttryckligt JSON-svar `error.code=maxlag` inväntas minst fem sekunder, serverns Retry-After och rapporterad lagg om sådan finns. Exponentiell väntetid, högst tre omförsök och högst 90 sekunders sammanlagd väntan per anrop. [MediaWiki maxlag](https://www.mediawiki.org/wiki/Maxlag).
+- Visar väntan i panelen. Vid skrivning återanvänds endast samma exakt avvisade anrop med oförändrad baserevid. HTTP-fel, timeout, okänt utfall och revisionskonflikter leder till stopp; inga blinda skrivomförsök. Kontrollera historiken innan omstart.
+- Test: simulerad lagg om 11,366 sekunder ger minst 12 sekunders väntan. Kontaktfält, headers och regression mot Kloften testade. 
+
 ### Reproducerbara tester
 
 Från repo-roten, Node.js:
 
 ```sh
-node --check Tampermonkey/Wikidata-Skyddad-natur-1.3.0.user.js
-node Tampermonkey/tests/wikidata-skyddad-natur-1.3.0.test.cjs
+node --check Tampermonkey/Wikidata-Skyddad-natur-1.3.1.user.js
+node Tampermonkey/tests/wikidata-skyddad-natur-1.3.1.test.cjs
+node Tampermonkey/tests/wikidata-skyddad-natur-1.3.1-regression.test.cjs
 ```
 
 Frivilligt DOM-test (med simulerade Tampermonkey-API-anrop, inte en installerad webbläsartilläggstest):
 
 ```sh
 npm install --prefix /tmp/nvr-test-deps linkedom @xmldom/xmldom
-NODE_PATH=/tmp/nvr-test-deps/node_modules node Tampermonkey/tests/wikidata-skyddad-natur-1.3.0.test.cjs --dom
+NODE_PATH=/tmp/nvr-test-deps/node_modules node Tampermonkey/tests/wikidata-skyddad-natur-1.3.1-regression.test.cjs --dom
 ```
 
 2026-12-25: syntax, tidigare kärnregressioner och utökade DOM-test godkända. Kloften: sex samordnade påståenden i simulering (tre dubletter borttagna, tre äldre källor förnyade), sju orörda; idempotens, arkivskydd, revisionskonflikt och stopp vid misslyckad efterkontroll testade. Inga autentiserade Wikidata-anrop eller verkliga redigeringar utfördes under test.
