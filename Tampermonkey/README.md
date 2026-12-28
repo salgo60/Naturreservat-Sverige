@@ -5,7 +5,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 | Skript | Version | Installation |
 |---|---:|---|
 | [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.3.1.user.js) (#205) | 1.3.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.3.1.user.js) |
-| [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.1.user.js) | 2.4.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.1.user.js) |
+| [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.2.user.js) ([#191](https://github.com/salgo60/Naturreservat-Sverige/issues/191)) | 2.4.2 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.2.user.js) |
 | [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) | 1.5.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) |
 | [Bildexpressen / K-samsök](Wikipedia-K-samsok-2.7.0.user.js) | 2.7.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikipedia-K-samsok-2.7.0.user.js) |
 
