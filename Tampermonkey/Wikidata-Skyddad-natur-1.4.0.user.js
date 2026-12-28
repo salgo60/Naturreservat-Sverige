@@ -524,7 +524,7 @@
 `);
   document.head.append(css);
   container.append(elt('h2','Skyddad natur · Wikidata-granskning'));
-  const run=elt('button','Kontrollera NVR-ID'), progress=elt('progress',null,{max:'5',value:'0'}), status=elt('div','Ingen kontroll gjord.',{'aria-live':'polite'}), output=elt('div');
+  const run=elt('button','Kontrollera NVR-ID · '+VERSION), progress=elt('progress',null,{max:'5',value:'0'}), status=elt('div','Ingen kontroll gjord.',{'aria-live':'polite'}), output=elt('div');
   const contactLabel=elt('label','API-kontakt (valfritt): '), contactInput=elt('input',null,{type:'email',placeholder:'namn@exempel.se','aria-label':'API-kontakt för Wikimedia',autocomplete:'off'});
   contactInput.value=apiContact;contactLabel.append(contactInput);
   const saveContact=elt('button','Spara API-kontakt'), contactStatus=elt('small','Sparas endast lokalt i Tampermonkey. Skickas endast till Wikidatas API.');
