@@ -4,7 +4,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 
 | Skript | Version | Installation |
 |---|---:|---|
-| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.4.1.user.js) (#205) | 1.4.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.4.1.user.js) |
+| [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.4.2.user.js) (#205) | 1.4.2 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.4.2.user.js) |
 | [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.3.user.js) ([#226](https://github.com/salgo60/Naturreservat-Sverige/issues/226)) | 2.4.3 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.3.user.js) |
 | [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) | 1.5.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) |
 | [Bildexpressen / K-samsök](Wikipedia-K-samsok-2.7.0.user.js) | 2.7.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikipedia-K-samsok-2.7.0.user.js) |
@@ -47,7 +47,13 @@ Efter migrering och en ny verifiering ska samma aktuella registerkälla inte fin
 
 Test: [Kloften Q30157803](https://www.wikidata.org/wiki/Q30157803) revision 2587781171. Tre påståenden hade dubletter (P31, P17, P814), tre ytterligare hade verifierbar äldre NVR-källa (P3613, kommun och förvaltare, de två senare namnkandidater). Sju historiska/ej verifierade påståenden lämnas orörda, bland annat ändrade areavärden och historisk geometri. Faktiska data lästes; alla ändringar simulerades. 
 
-### Maxlag och API-kontakt (1.4.1)
+### Plan B – QuickStatements för Metria-källor (#205)
+
+Under **Metria → P3613**, välj källor och klicka på **Plan B · Kopiera valda källor till QuickStatements**. Kontrollera förhandsvisningen och klistra in i [QuickStatements](https://quickstatements.toolforge.org/) i V1-format. Ingen redigering sker vid kopiering. Kontrollera att påståendet fortfarande finns med exakt samma värde före import. QS kan annars skapa ett påstående.
+
+Plan B lägger till en separat referens med P3613 och övriga representerbara källfält, inklusive ursprungligt hämtdatum. P854 ligger kvar. Granska resultatet manuellt innan någon gammal källa tas bort. Tvetydiga eller inkompatibla rader hoppas över med motivering. Vid osäker tidigare skrivning, kontrollera historiken och kör en ny NVR-kontroll först. QuickStatements kan också påverkas av fördröjningar hos Wikidata.
+
+### Maxlag och API-kontakt (1.4.2)
 
 Wikimedia rekommenderar [Api-User-Agent](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy/en) för webbläsarklienter, inte e-post i Accept. Skriptet identifierar sig med version och projektets GitHub-länk. Under **API-inställningar** kan användaren spara en frivillig e-postkontakt lokalt i Tampermonkey; den skickas endast som del av Api-User-Agent till Wikidatas API, inte till register- eller DNS-tjänster. Inga personliga adresser hårdkodas i repositoryt.
 
@@ -61,8 +67,8 @@ Wikimedia rekommenderar [Api-User-Agent](https://foundation.wikimedia.org/wiki/P
 Från repo-roten, Node.js:
 
 ```sh
-node --check Tampermonkey/Wikidata-Skyddad-natur-1.4.1.user.js
-node Tampermonkey/tests/wikidata-skyddad-natur-1.4.1.test.cjs
+node --check Tampermonkey/Wikidata-Skyddad-natur-1.4.2.user.js
+node Tampermonkey/tests/wikidata-skyddad-natur-1.4.2.test.cjs
 node Tampermonkey/tests/wikidata-skyddad-natur-1.3.1-regression.test.cjs
 ```
 
