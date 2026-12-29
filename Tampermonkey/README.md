@@ -6,7 +6,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 |---|---:|---|
 | [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.4.5.user.js) (#205) | 1.4.5 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.4.5.user.js) |
 | [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.3.user.js) ([#226](https://github.com/salgo60/Naturreservat-Sverige/issues/226)) | 2.4.3 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.3.user.js) |
-| [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.3.user.js) ([#191](https://github.com/salgo60/Naturreservat-Sverige/issues/191)) | 1.5.3 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.3.user.js) |
+| [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.4.user.js) ([#191](https://github.com/salgo60/Naturreservat-Sverige/issues/191)) | 1.5.4 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.4.user.js) |
 | [Bildexpressen / K-samsök](Wikipedia-K-samsok-2.7.0.user.js) | 2.7.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikipedia-K-samsok-2.7.0.user.js) |
 
 ## Wikidata – värde- och källgranskning
@@ -107,3 +107,19 @@ node --test tests/category-audit-1.5.3.test.cjs
 ```
 
 DOM-test med simulerade API-anrop: `npm install --prefix /tmp/cataudit-deps linkedom`; kör från Tampermonkey-katalogen med `NODE_PATH=/tmp/cataudit-deps/node_modules node --test tests/category-audit-dom-1.5.3.test.cjs`. Kör även kärntesten från samma katalog med `node --test tests/category-audit-1.5.3.test.cjs`.
+
+
+### 1.5.4 – Länslistor och skonsammare API-anrop
+
+- Öppna exempelvis [Lista över naturreservat i Dalarnas län](https://sv.wikipedia.org/wiki/Lista_%C3%B6ver_naturreservat_i_Dalarnas_l%C3%A4n) och klicka **Granska länslista**. Förvalt max 2 000, välj lägre för pilot. Tar första artikellänken i varje listpunkt under kommunrubriker; Gotland har särskilt stöd för reservatens navigationsruta. Andra länkar, kartor och Se även ignoreras. Omdirigeringar och dubbletter slås ihop via pageid. Röd länk skiljs från API-fel. Listan är Wikipedias urval, inte ett komplett myndighetsregister. Övriga liststrukturer markeras ofullständiga om kommunavsnitt saknas.
+- Minst 10 sekunders paus mellan Overpass-anrop och 1,5 sekunder mellan övriga batchanrop till samma värd, dessutom serverns Retry-After och maxlag=5 med begränsade omförsök. Vid upprepade övergående fel eller HTTP 408 avbryts vidare Overpass-sökningar i körningen; redan verifierade resultat och cache bevaras. Ingen hårdkodad 600-artikelgräns; välj artikeltak i panelen. Direktkontroll kan köras utan Overpass.
+- Testad listutvinning på Dalarna (428 unika länktitlar), Stockholm (383), Västra Götaland (569), Norrbotten (544) och Gotland (164). Ett verkligt MediaWiki-uppslag om 40 artiklar verifierat. Hela OSM-granskningen inte körd live.
+
+Test från `Tampermonkey/`:
+
+```sh
+node --check Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.4.user.js
+node --test tests/category-audit-1.5.4-regression.test.cjs
+npm install --prefix /tmp/county-audit-deps linkedom
+NODE_PATH=/tmp/county-audit-deps/node_modules node --test tests/county-audit-1.5.4.test.cjs
+```
