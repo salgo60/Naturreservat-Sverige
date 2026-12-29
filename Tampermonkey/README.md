@@ -6,7 +6,7 @@ Installera Tampermonkey i webbläsaren. Klicka på **Installera** för valt skri
 |---|---:|---|
 | [Wikidata · Skyddad natur – värden och källor](Wikidata-Skyddad-natur-1.4.5.user.js) (#205) | 1.4.5 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikidata-Skyddad-natur-1.4.5.user.js) |
 | [OSM Naturreservat Wikidata](OSM-Naturreservat-Wikidata-2.4.3.user.js) ([#226](https://github.com/salgo60/Naturreservat-Sverige/issues/226)) | 2.4.3 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/OSM-Naturreservat-Wikidata-2.4.3.user.js) |
-| [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) | 1.5.1 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.1.user.js) |
+| [Skyddad natur – Wikipedia → Wikidata ↔ OSM](Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.3.user.js) ([#191](https://github.com/salgo60/Naturreservat-Sverige/issues/191)) | 1.5.3 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.3.user.js) |
 | [Bildexpressen / K-samsök](Wikipedia-K-samsok-2.7.0.user.js) | 2.7.0 | [Installera](https://raw.githubusercontent.com/salgo60/Naturreservat-Sverige/main/Tampermonkey/Wikipedia-K-samsok-2.7.0.user.js) |
 
 ## Wikidata – värde- och källgranskning
@@ -88,3 +88,22 @@ NODE_PATH=/tmp/nvr-test-deps/node_modules node Tampermonkey/tests/wikidata-skydd
 ```
 
 2026-12-25: syntax, tidigare kärnregressioner och utökade DOM-test godkända. Kloften: sex samordnade påståenden i simulering (tre dubletter borttagna, tre äldre källor förnyade), sju orörda; idempotens, arkivskydd, revisionskonflikt och stopp vid misslyckad efterkontroll testade. Inga autentiserade Wikidata-anrop eller verkliga redigeringar utfördes under test.
+
+
+## Wikipedia – Wikidata ↔ OSM · Kategori-audit (1.5.3)
+
+- Öppna en kategori, exempelvis [Naturskyddsområden efter bildande](https://sv.wikipedia.org/wiki/Kategori:Naturskyddsomr%C3%A5den_efter_bildande).
+- Markera **Inkludera underkategorier (alla nivåer)**. På en kategori som bara har underkategorier är det förvalt. Välj **Max artiklar** (500, 2 000, 6 000 eller 10 000). Starta med 500; över 500 kan ta lång tid. Högst 1 000 upptäckta kategorier per körning.
+- Klicka **Granska kategori**. Kategoriträdet traverseras bredd-först, pagineras, cykler undviks och artiklar identifieras via pageid så att varje artikel granskas en gång. Status visar antal upptäckta/slutförda kategorier och unika artiklar. Vid gräns, stopp eller fel anges ofullständigt urval.
+- **Exportera CSV** inkluderar observerade kategoritillhörigheter och urvalets status. Behåll tidigare OSM/Wikidata-kontroller, paus och återförsök. Inga ändringar på Wikimedia eller OSM görs av kategori-audit.
+- **GitHub #191** är klickbar i båda panelhuvudena och i `@supportURL`.
+
+Tester från repo-roten:
+
+```sh
+node --check Tampermonkey/Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.3.user.js
+cd Tampermonkey
+node --test tests/category-audit-1.5.3.test.cjs
+```
+
+DOM-test med simulerade API-anrop: `npm install --prefix /tmp/cataudit-deps linkedom`; kör från Tampermonkey-katalogen med `NODE_PATH=/tmp/cataudit-deps/node_modules node --test tests/category-audit-dom-1.5.3.test.cjs`. Kör även kärntesten från samma katalog med `node --test tests/category-audit-1.5.3.test.cjs`.
