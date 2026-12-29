@@ -1,0 +1,40 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const {parseHTML}=require('linkedom');
+const src=fs.readFileSync(process.argv[2]||'Skyddad-natur-Wikipedia-Wikidata-OSM-1.5.3.user.js','utf8');
+test('öppnar kategori-audit via riktig startkod, väljer underkategorier och kör genom båda nivåerna',async()=>{
+ const {window,document}=parseHTML('<html><body class="ns-14 action-view"><div id="mw-content-text"><div id="mw-subcategories"></div></div></body></html>');
+ // linkedom saknar en fullständig skrivbar select.value; återge webbläsarens semantik i testet.
+ const proto=Object.getPrototypeOf(document.createElement('select'));
+ const d=Object.getOwnPropertyDescriptor(proto,'value');
+ if(!d?.set)Object.defineProperty(proto,'value',{configurable:true,get(){return this._value??this.querySelector('option')?.value??''},set(v){this._value=String(v)}});
+ const calls=[];
+ const ctx={document,window,location:new URL('https://sv.wikipedia.org/wiki/Kategori:Naturskyddsomr%C3%A5den_efter_bildande'),URL,URLSearchParams,console,setTimeout,clearTimeout,GM_getValue:(_k,v)=>v,GM_setValue:()=>{},GM_registerMenuCommand:()=>{},GM_xmlhttpRequest(opts){
+   const u=new URL(opts.url);calls.push(u);
+   assert.equal(opts.method,'GET');assert.equal(u.hostname,'sv.wikipedia.org');
+   const title=u.searchParams.get('gcmtitle');
+   let pages;
+   if(title.endsWith('efter bildande'))pages=[{pageid:10,ns:14,title:'Kategori:Naturskyddsområden bildade 1991'}];
+   else if(title.endsWith('1991'))pages=[{pageid:20,ns:0,title:'Testreservat',pageprops:{}}];
+   else throw Error(title);
+   opts.onload({status:200,responseText:JSON.stringify({batchcomplete:true,query:{pages}})});
+ }};
+ vm.runInNewContext(src,ctx,{filename:'userscript.js'});
+ const host=[...document.querySelectorAll('div')].find(x=>x.shadowRoot),root=host.shadowRoot;
+ assert.match(root.textContent||root.innerHTML,/Kategori-audit v1\.5\.3/);
+ assert.equal(root.querySelector('a').getAttribute('href'),'https://github.com/salgo60/Naturreservat-Sverige/issues/191');
+ const recursion=[...root.querySelectorAll('label')].find(x=>x.textContent.includes('Inkludera underkategorier')).querySelector('input');
+ assert.equal(recursion.checked,true);
+ assert.equal(root.querySelector('select').value,'500');
+ const start=[...root.querySelectorAll('button')].find(b=>b.textContent==='Granska kategori');
+ start.onclick();
+ for(let i=0;i<80&&start.disabled;i++)await new Promise(r=>setTimeout(r,50));
+ assert.equal(start.disabled,false);
+ assert.equal(calls.length,2);
+ assert.match(root.innerHTML,/Testreservat/);
+ assert.match(root.innerHTML,/1 unika artiklar/);
+ assert.match(root.innerHTML,/2 av 2 upptäckta kategorier slutförda/);
+ assert.match(root.innerHTML,/Wikidata-ID saknas/);
+});
