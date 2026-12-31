@@ -12715,8 +12715,8 @@
    "Hultsfred"
   ],
   "2002283": [
-   57.31126,
-   17.05437,
+   57.30872,
+   17.05185,
    "Kalmar Län",
    "Borgholm"
   ],
@@ -36234,6 +36234,12 @@
    "Skåne Län",
    "Kristianstad"
   ],
+  "2201351": [
+   57.23933,
+   15.79146,
+   "Kalmar Län",
+   "Hultsfred, Högsby"
+  ],
   "2201363": [
    66.28978,
    17.93008,
@@ -36503,6 +36509,12 @@
    17.30204,
    "Gävleborgs Län",
    "Gävle"
+  ],
+  "2201559": [
+   61.86247,
+   17.40448,
+   "Gävleborgs Län",
+   "Hudiksvall, Nordanstig"
   ],
   "2201564": [
    67.16913,
@@ -36798,6 +36810,12 @@
    "Kronobergs Län",
    "Älmhult"
   ],
+  "2201955": [
+   57.20908,
+   15.88147,
+   "Kalmar Län",
+   "Högsby"
+  ],
   "2201993": [
    59.81932,
    13.97215,
@@ -36811,7 +36829,7 @@
    "Tingsryd, Växjö"
   ]
  },
- "utc": "2026-12-24T06:24:24.430720+00:00",
+ "utc": "2026-12-31T06:25:24.656188+00:00",
  "wiki": {
   "Q1018641": "Byrums raukar",
   "Q1019617": "Bödakustens östra",
@@ -38025,7 +38043,7 @@
   "Q133794760": "Tängstaskogens naturreservat",
   "Q133794761": "Ryfjällets naturreservat",
   "Q133794762": "Harrbergets naturreservat",
-  "Q133794763": "Nedre Vindelforsarnas naturresrvat",
+  "Q133794763": "Nedre Vindelforsarnas naturreservat",
   "Q133794764": "Långselbergets naturreservat",
   "Q133794765": "Storkullens naturreservat",
   "Q133794766": "Södra Vissboda naturreservat",
@@ -38357,6 +38375,10 @@
   "Q142879118": "Bötas naturreservat",
   "Q142879147": "Välsnäs kalkbarrskogs naturreservat",
   "Q142879164": "Snappskogs naturreservat",
+  "Q142993199": "Båstnäsbranternas naturreservat",
+  "Q142996423": "Milkullens naturreservat",
+  "Q143284898": "Moreravinens naturreservat",
+  "Q143284909": "Nötebros naturreservat",
   "Q1437982": "Forsakar",
   "Q1438951": "Kosterhavets nationalpark",
   "Q1439607": "Stöttingfjällets naturreservat",
