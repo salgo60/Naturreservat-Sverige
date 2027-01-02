@@ -4,8 +4,8 @@
   "nvrids": [
     "2000270"
   ],
-  "last_success_utc": "2027-01-01T03:40:32.070966+00:00",
+  "last_success_utc": "2027-01-02T03:38:33.928804+00:00",
   "nv_geometry": "repository_snapshot",
-  "source_commit": "3ef12147cc740d6378dc3a615ea0ed901246056d",
-  "run_url": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/53083496081"
+  "source_commit": "281d38e2dc8c8a75abf4c73ab8b301438f54802f",
+  "run_url": "https://github.com/salgo60/Naturreservat-Sverige/actions/runs/53243124307"
 }
